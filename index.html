@@ -230,7 +230,8 @@ const T6={title:'السقف',groups:[
   {k:'r6_ac',n:'مواسير التكييف',m:'qp',rep:1,f:[X('size','المقاس',['1 بوصة','1.5 بوصة','2 بوصة']),N('q','العدد'),N('p','السعر')]},
   {k:'r6_concrete',n:'الخرسانة',m:'qp',rep:1,f:CONCF,hint:concHint}]],
  ['إنجاز الأعمال',[MS('r6_smith','انتهاء الحداد من الأعمال','rh'),MS('r6_carp','انتهاء النجار من الأعمال','rh'),MS('r6_elecd','انتهاء الكهربائي من الأعمال','rp'),MS('r6_plumbd','انتهاء السباك من الأعمال','rp'),MS('r6_acd','زرع مواسير التكييف'),MS('r6_clean','تنظيف السطح قبل الصب'),ENG('r6_eng'),{k:'r6_rash',n:'تكلفة رش الماء',m:'cost',rep:1,f:[N('count','عدد الوايتات'),N('tons','سعة الوايت (طن)',['6','12','18','32'])]},CURE('r6_cure','رش السقف (5 أيام صباحاً ومساءً)')]]]};
-const TPLS={s1:T1,s2:T2,s3:T3,s4:T4,s5:T5,s6:T6};
+const T7={title:'سقف بيت الدرج (بدون أعمال السباكة)',groups:T6.groups.map(([g,its])=>[g,its.filter(it=>!['r6_plumbd','r6_drain'].includes(it.k))])};
+const TPLS={s1:T1,s2:T2,s3:T3,s4:T4,s5:T5,s6:T6,s7:T7};
 const ITEMS={},GROUP={};Object.values(TPLS).forEach(T=>T.groups.forEach(([g,its])=>its.forEach(it=>{ITEMS[it.k]=it;GROUP[it.k]=g})));
 function regCustom(c){const it={k:'c_'+c.id,n:c.name,m:c.mode,rep:c.mode==='cost'?1:0,f:c.mode==='inv'?[N('count','العدد'),NOTE]:[NOTE],custom:c};ITEMS[it.k]=it;GROUP[it.k]='أعمال إضافية';return it}
 const fieldsOf=it=>it.m==='cost'?[...it.f,{k:'cost',l:'التكلفة',t:'n',c:1}]:it.f;
@@ -583,7 +584,7 @@ function fProj(p,init,onCreated){const n=!p;
   if(n){document.getElementById('mbox').style.width='min(900px,100%)';if(init&&init.contract){fillAmounts(init.contract);document.getElementById('ibody').innerHTML=ieRowsHTML()}ieSum()}}
 const METHODS={a:{l:'الأعمدة ← السقف ← البلك'},b:{l:'الأعمدة ← البلك ← السقف'}};
 const FLOORS=[['','دور أرضي فقط',[]],['1','أرضي + دور أول',['الدور الأول']],['1a','أرضي + دور أول + ملحق علوي',['الدور الأول','الملحق العلوي']],['a','أرضي + ملحق علوي',['الملحق العلوي']],['12','أرضي + دور أول + دور ثاني',['الدور الأول','الدور الثاني']],['12a','أرضي + دور أول + دور ثاني + ملحق',['الدور الأول','الدور الثاني','الملحق العلوي']]];
-function floorStages(name,meth,w){const col=['أعمدة '+name,w[0],'s4'],roof=['سقف '+name,w[1],'s6'],blk=['بناء بلك '+name,w[2],'s5'];return meth==='b'?[col,blk,roof]:[col,roof,blk]}
+function floorStages(name,meth,w){const col=['أعمدة '+name,w[0],'s4'],roof=['سقف '+name,w[1],/بيت الدرج/.test(name)?'s7':'s6'],blk=['بناء بلك '+name,w[2],'s5'];return meth==='b'?[col,blk,roof]:[col,roof,blk]}
 function buildStages(meth,fk){const extra=(FLOORS.find(f=>f[0]===fk)||FLOORS[0])[2];
   const L=[['الحفر والقواعد وقواعد السور والدفان',15,'s1'],['بلك كرسي الميدة',10,'s2'],['الميدة',15,'s3'],...floorStages('الدور الأرضي',meth,[10,20,10]),...extra.flatMap(n=>floorStages(n,meth,/ملحق/.test(n)?[5,10,5]:[8,15,8])),...floorStages('بيت الدرج',meth,[3,4,3]),['الستارة',5],['السور فوق الأرض والتسليم',10]];
   const T=L.reduce((t,x)=>t+x[1],0);return L.map(x=>[x[0],x[1]/T,x[2]])}
