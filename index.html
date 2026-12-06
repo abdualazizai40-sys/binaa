@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#b4532a">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b261e"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>نظام إدارة مشاريع البناء</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=Inter:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12161b);--ink:light-dark(#1b2129,#eef0f2);--mut:light-dark(#5e6873,#a3acb6);--card:light-dark(#f4f3f1,#1b2027);--line:light-dark(#e3e0db,#2c333c);--band:light-dark(#b4532a,#7a3519);--acc:#f2b705;--ok:light-dark(#22756f,#4fb3a9);--bad:light-dark(#c03030,#ff7a7a);--part:light-dark(#d98a1c,#f0b24e)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111712);--ink:light-dark(#1a211c,#eef0ec);--mut:light-dark(#5d6860,#a5ada6);--card:light-dark(#f4f2ec,#1a221c);--line:light-dark(#e4e0d6,#2c362e);--hdr:#1b261e;--gold:#c9a45c;--goldl:#e3cd97;--band:light-dark(#24402f,#c9a45c);--onband:light-dark(#fff,#15201a);--acc:#c9a45c;--ok:light-dark(#22756f,#4fb3a9);--bad:light-dark(#c03030,#ff7a7a);--part:light-dark(#d98a1c,#f0b24e)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;line-height:1.2;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.2;margin:0}
 h2{font-size:24px;margin-bottom:12px}h3{font-size:18px}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--band)}
 .btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
-.btn.p{background:var(--band);color:#fff;border-color:transparent}.btn.s{min-height:36px;padding:4px 12px;font-size:14px}.btn.d{color:var(--bad)}.btn.y{background:var(--acc);color:#1b2129;border:0}
+.btn.p{background:var(--band);color:var(--onband);border-color:transparent}.btn.s{min-height:36px;padding:4px 12px;font-size:14px}.btn.d{color:var(--bad)}.btn.y{background:linear-gradient(135deg,var(--goldl),var(--gold));color:#1b261e;border:0}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}.mut{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.top{background:var(--band);color:#fff;padding:18px max(4vw,16px) 0}
+.top{background:var(--hdr);color:#fff;border-bottom:3px solid var(--gold);padding:18px max(4vw,16px) 0}
 .top .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:1240px;margin:auto}
-.top h1{font-size:clamp(22px,3.6vw,36px)}.top .sub{opacity:.85;font-size:14px}
+.top h1{font-size:clamp(20px,3vw,30px);color:var(--goldl)}.brand{display:flex;gap:14px;align-items:center}.brand img{height:58px;width:auto;border-radius:6px}@media(max-width:600px){.brand img{height:44px}}.top .sub{opacity:.85;font-size:14px}
 .tabs{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:14px auto 0}
 .tabs button{flex:none;border:0;background:transparent;color:#fff;opacity:.8;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
 .tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
@@ -26,10 +26,10 @@ a{color:var(--band)}
 main{max-width:1240px;margin:auto;padding:22px max(4vw,16px) 80px}
 section{margin-bottom:32px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-bottom:22px}
-.kpi{background:var(--card);border-radius:12px;padding:14px 16px}.kpi b{display:block;font:800 clamp(19px,2.5vw,27px)/1.25 Cairo,sans-serif}.kpi span{font-size:13px;color:var(--mut)}
-.kpi.hot{background:var(--acc);color:#1b2129}.kpi.hot span{color:#3b3320}
+.kpi{background:var(--card);border-radius:12px;padding:14px 16px}.kpi b{display:block;font:800 clamp(19px,2.5vw,27px)/1.25 "Readex Pro",sans-serif}.kpi>span{font-size:13px;color:var(--mut)}
+.kpi.hot{background:linear-gradient(135deg,var(--goldl),var(--gold));color:#1b261e}.kpi.hot>span{color:#3a3220}
 .alert{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;margin-bottom:8px;background:var(--card);border-inline-start:6px solid var(--mut)}
-.alert.gate,.alert.final{border-color:var(--acc);background:light-dark(#fff6d6,#2e2812)}.alert.late{border-color:var(--bad)}.alert.soon{border-color:var(--part)}.alert.appt{border-color:var(--ok)}
+.alert.gate,.alert.final{border-color:var(--gold);background:light-dark(#f8f1e0,#2a2616)}.alert.late{border-color:var(--bad)}.alert.soon{border-color:var(--part)}.alert.appt{border-color:var(--ok)}
 .alert .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg)}
 .alert .acts{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:600px){.alert{grid-template-columns:auto minmax(0,1fr)}.alert .acts{grid-column:1/-1}}
@@ -45,16 +45,16 @@ section{margin-bottom:32px}
 .st.done{border-top-color:var(--ok)}.st.doing{border-top-color:var(--band)}.st.gate{outline:3px solid var(--acc)}
 .coin{display:inline-flex;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:6px}
 .coin.paid{background:light-dark(#d7efec,#173533);color:var(--ok)}.coin.part{background:light-dark(#fbe7c8,#3a2c13);color:var(--part)}.coin.unpaid{background:light-dark(#f6d9d9,#3a1b1b);color:var(--bad)}
-.st .n{font:800 13px Cairo;color:var(--mut)}.st h3{font-size:16px;margin:2px 0 6px}
+.st .n{font:700 13px "Readex Pro";color:var(--mut)}.st h3{font-size:16px;margin:2px 0 6px}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:13px;color:var(--mut);font-weight:600;background:var(--card);white-space:nowrap}tr:last-child td{border-bottom:0}td.r,th.r{text-align:end}
-.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--line);white-space:nowrap}.tag.done{background:var(--ok);color:#fff}.tag.doing{background:var(--band);color:#fff}
+.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--line);white-space:nowrap}.tag.done{background:var(--ok);color:#fff}.tag.doing{background:var(--band);color:var(--onband)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px}
 .day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.day .d{font:800 18px/1.2 Cairo}.day .d small{display:block;font:400 13px "IBM Plex Sans Arabic";color:var(--mut)}.day.today .d{color:var(--band)}
+.day .d{font:700 18px/1.2 "Readex Pro"}.day .d small{display:block;font:400 13px Inter,"IBM Plex Sans Arabic";color:var(--mut)}.day.today .d{color:var(--band)}
 .ap{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--card);border-radius:10px;margin-bottom:6px;flex-wrap:wrap}
-.ap.done{opacity:.55}.ap.done .t{text-decoration:line-through}.ap time{font-weight:800;font-family:Cairo;white-space:nowrap}.ap .t{flex:1 1 180px}
+.ap.done{opacity:.55}.ap.done .t{text-decoration:line-through}.ap time{font-weight:800;font-family:"Readex Pro";white-space:nowrap}.ap .t{flex:1 1 180px}
 .ap input{width:22px;height:22px;accent-color:var(--ok)}
 @media(max-width:600px){.day{grid-template-columns:1fr;gap:6px}}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filters select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
@@ -82,22 +82,22 @@ th{font-size:13px;color:var(--mut);font-weight:600;background:var(--card);white-
 .ph.sel{outline:4px solid var(--acc)}.ph .ck{position:absolute;top:6px;inset-inline-start:6px;width:26px;height:26px;border-radius:50%;background:#fffc;color:#1b2129;font-weight:800;display:grid;place-items:center}
 .lb{position:fixed;inset:0;background:#000e;z-index:10;display:none;place-items:center;padding:16px}.lb.on{display:grid}.lb img{max-width:100%;max-height:80vh;border-radius:8px}.lb .bar2{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;color:#fff}
 .toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;max-width:460px;background:#1b2129;color:#fff;padding:12px 16px;border-radius:12px;z-index:20;display:none;text-align:center}.toast.on{display:block}.toast.err{background:var(--bad)}
-.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--band)}
+.login{min-height:100vh;display:grid;place-items:center;align-content:center;gap:18px;padding:20px;background:radial-gradient(ellipse at 50% 30%,#2a3a2e,#141c16 70%)}.login>img{width:min(320px,80vw);height:auto}
 .login .box{width:min(420px,100%)}
 .upd{background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:8px}.upd small{color:var(--mut)}
 /* report pages (fixed A4 at 96dpi) */
 .rp-wrap{overflow-x:auto;background:var(--card);padding:12px;border-radius:12px}
 .rp{width:794px;min-height:1123px;height:1123px;background:#fff;color:#1b2129;margin:0 auto 16px;position:relative;overflow:hidden;font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;box-shadow:0 2px 10px #0002;color-scheme:light}
-.rp .rh{background:#b4532a;color:#fff;padding:26px 40px}.rp .rh h1{font-size:30px;color:#fff}.rp .rh div{opacity:.9;font-size:14px}
-.rp .rb{padding:24px 40px}.rp h2{font-size:19px;margin:18px 0 10px;color:#b4532a}
-.rp .big{display:flex;gap:16px;align-items:center;background:#f4f3f1;border-radius:12px;padding:16px 20px}.rp .big b{font:800 46px/1 Cairo;color:#b4532a}
+.rp .rh{background:#1b261e;color:#fff;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:4px solid #c9a45c}.rp .rh img{height:76px;width:auto}.rp .rh h1{font-size:26px;color:#e3cd97}.rp .rh div{opacity:.9;font-size:14px}
+.rp .rb{padding:24px 40px}.rp h2{font-size:19px;margin:18px 0 10px;color:#24402f;border-bottom:2px solid #c9a45c;padding-bottom:4px}
+.rp .big{display:flex;gap:16px;align-items:center;background:#f4f3f1;border-radius:12px;padding:16px 20px}.rp .big b{font:700 46px/1 "Readex Pro";color:#24402f}
 .rp table{font-size:14px}.rp th{background:#f4f3f1;color:#5e6873}.rp td,.rp th{border-color:#e3e0db;padding:7px 10px}
-.rp .bar{background:#e3e0db}.rp .bar i{background:#b4532a}.rp .bar.ok i{background:#22756f}
-.rp .due{border:2px solid #f2b705;background:#fff6d6;border-radius:12px;padding:12px 18px;margin-top:14px}
+.rp .bar{background:#e3e0db}.rp .bar i{background:#24402f}.rp .bar.ok i{background:#22756f}
+.rp .due{border:2px solid #c9a45c;background:#f8f1e0;border-radius:12px;padding:12px 18px;margin-top:14px}
 .rp .pg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rp .pg figure{margin:0}.rp .pg img{width:100%;height:270px;object-fit:cover;border-radius:8px;display:block}.rp .pg figcaption{font-size:13px;color:#5e6873;margin-top:4px}
 .rp .rf{position:absolute;bottom:0;inset-inline:0;padding:10px 40px;font-size:12px;color:#5e6873;border-top:1px solid #e3e0db;display:flex;justify-content:space-between}
 </style></head><body>
-<div id="root"><div class="login"><div class="box"><h2>جارٍ التحميل…</h2></div></div></div>
+<div id="root"><div class="login"><img src="logo.png" alt="فلوبر FLOBER"><div class="box"><h2>جارٍ التحميل…</h2></div></div></div>
 <div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true" id="mbox"></div></div>
 <div class="lb" id="lb"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -189,7 +189,7 @@ async function afterLogin(){const{data:{user}}=await sb.auth.getUser();if(!user)
   if(!M()&&['dash','finance','users'].includes(view))view='projects';
   await load();render()}
 async function loginView(){let first=false;try{const{data}=await sb.rpc('has_manager');first=data===false}catch(e){}
-  root.innerHTML=`<div class="login"><form class="box" id="lf"><h2>${first?'إعداد حساب المدير لأول مرة':'تسجيل الدخول'}</h2>${first?'<p class="note">هذا أول دخول للنظام. أنشئ حساب المدير، ثم أضف المشرفين من داخل النظام.</p>':''}<div class="f">${first?'<label class="w">الاسم<input name="full_name" required autocomplete="name"></label>':''}<label class="w">اسم المستخدم<input name="username" required autocomplete="username" dir="ltr" autocapitalize="none" placeholder="مثال: ahmed أو 0551234567"></label><label class="w">كلمة المرور<input name="password" type="password" required autocomplete="${first?'new-password':'current-password'}" dir="ltr" minlength="6"></label></div><button class="btn p" style="width:100%">${first?'إنشاء حساب المدير والدخول':'دخول'}</button><p class="note" id="lerr" style="color:var(--bad)"></p></form></div>`;
+  root.innerHTML=`<div class="login"><img src="logo.png" alt="فلوبر FLOBER"><form class="box" id="lf"><h2>${first?'إعداد حساب المدير لأول مرة':'تسجيل الدخول'}</h2>${first?'<p class="note">هذا أول دخول للنظام. أنشئ حساب المدير، ثم أضف المشرفين من داخل النظام.</p>':''}<div class="f">${first?'<label class="w">الاسم<input name="full_name" required autocomplete="name"></label>':''}<label class="w">اسم المستخدم<input name="username" required autocomplete="username" dir="ltr" autocapitalize="none" placeholder="مثال: ahmed أو 0551234567"></label><label class="w">كلمة المرور<input name="password" type="password" required autocomplete="${first?'new-password':'current-password'}" dir="ltr" minlength="6"></label></div><button class="btn p" style="width:100%">${first?'إنشاء حساب المدير والدخول':'دخول'}</button><p class="note" id="lerr" style="color:var(--bad)"></p></form></div>`;
   document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),btn=e.target.querySelector('button');btn.disabled=true;const er=document.getElementById('lerr');er.textContent='';
     const username=String(fd.get('username')).trim().toLowerCase(),password=String(fd.get('password'));
     try{if(first){const r=await fn({action:'bootstrap',username,password,full_name:String(fd.get('full_name')).trim()},true);if(r.error)throw new Error(r.error)}
@@ -204,7 +204,7 @@ async function load(){const T=t=>sb.from(t).select('*');
   const by=(arr,k)=>{const o={};(arr||[]).forEach(x=>(o[x[k]]=o[x[k]]||[]).push(x));return o};
   const pf=Object.fromEntries((X.pfin||[]).map(x=>[x.project_id,x])),sf=Object.fromEntries((X.sfin||[]).map(x=>[x.stage_id,x]));
   const st=by(X.stages,'project_id'),it=by(X.items,'stage_id'),ex=by(X.expenses,'project_id'),ap=by(X.appts,'project_id'),up=by(X.updates,'project_id'),at=by(X.atts,'project_id'),pay=by(X.payments,'project_id'),as=by(X.assigns,'project_id');
-  D={settings:X.settings||{company:'مؤسستي للمقاولات',currency:'ر.س'},profiles:X.profiles,assigns:X.assigns,
+  D={settings:X.settings||{company:'فلوبر',currency:'ر.س',address:'جازان – محافظة بيش',phone:'0505689267'},profiles:X.profiles,assigns:X.assigns,
     projects:X.projects.map(p=>({...p,contract:+(pf[p.id]?.contract||0),sups:(as[p.id]||[]).map(a=>a.user_id),
       stages:(st[p.id]||[]).map(s=>{const items={};(it[s.id]||[]).forEach(r=>(items[r.key]=items[r.key]||[]).push({id:r.id,sort:r.sort,...r.data}));return{...s,due:+(sf[s.id]?.due||0),budget:+(sf[s.id]?.budget||0),items}}),
       payments:pay[p.id]||[],expenses:ex[p.id]||[],appts:ap[p.id]||[],updates:up[p.id]||[],atts:at[p.id]||[]}))};
@@ -241,7 +241,7 @@ function render(){
   const tabs=M()?[['dash','لوحة المتابعة'],['projects','العملاء والمشاريع'],['schedule','جدول المواعيد'],['finance','الحركات المالية'],['users','المشرفون']]:[['projects','مشاريعي'],['schedule','جدول المواعيد']];
   const tv=['project','stage','report'].includes(view)?'projects':view;
   const body=view==='dash'?dash():view==='projects'?projects():view==='project'?project(P(pid)):view==='stage'?stageView(P(pid)):view==='report'?reportView(P(pid)):view==='schedule'?schedule():view==='finance'?finance():users();
-  root.innerHTML=`<header class="top"><div class="row"><div><h1>${esc(D.settings.company)}</h1><div class="sub">${esc(me.full_name||me.username)} · ${M()?'المدير':'مشرف'} · ${fmtD(today(),{weekday:'long',day:'numeric',month:'long'})}</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="save" id="sv">${esc(saveMsg)}</span><button class="btn s" data-act="reload">تحديث</button>${M()?'<button class="btn s" data-act="settings">الإعدادات</button><button class="btn s y" data-act="newproj">+ عميل جديد</button>':''}<button class="btn s" data-act="logout">خروج</button></div></div><nav class="tabs">${tabs.map(([k,l])=>`<button class="${tv===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</nav></header><main>${body}</main>`;
+  root.innerHTML=`<header class="top"><div class="row"><div class="brand"><img src="logo.png" alt="FLOBER"><div><h1>${esc(D.settings.company)}</h1><div class="sub">${esc(me.full_name||me.username)} · ${M()?'المدير':'مشرف'} · ${fmtD(today(),{weekday:'long',day:'numeric',month:'long'})}</div></div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="save" id="sv">${esc(saveMsg)}</span><button class="btn s" data-act="reload">تحديث</button>${M()?'<button class="btn s" data-act="settings">الإعدادات</button><button class="btn s y" data-act="newproj">+ عميل جديد</button>':''}<button class="btn s" data-act="logout">خروج</button></div></div><nav class="tabs">${tabs.map(([k,l])=>`<button class="${tv===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</nav></header><main>${body}</main>`;
   try{sessionStorage.setItem('binaa-ui',JSON.stringify({view,pid,stId}))}catch(e){}
   hydrateImgs()}
 function hydrateImgs(){const imgs=[...document.querySelectorAll('img[data-path]')];const need=imgs.map(i=>i.dataset.path).filter(p=>!urlOf(p));
@@ -340,10 +340,10 @@ function reportView(p){if(!p){view='projects';return projects()}const photos=p.a
 function reportPages(p){const c=calc(p),co=esc(D.settings.company),now=today();const cs=p.stages.find(s=>s.status!=='done');const g=M()?gate(p):null;
   const ap=p.appts.filter(a=>!a.done&&a.date>=now&&a.date<=addD(now,rep.days)).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1);
   const notes=p.updates.filter(u=>rep.notes.has(u.id)),photos=p.atts.filter(a=>a.kind==='photo'&&rep.photos.has(a.id));
-  const head=`<div class="rh"><h1>${co}</h1><div>تقرير سير العمل · ${esc(p.name)} · ${fmtD(now,{day:'numeric',month:'long',year:'numeric'})}</div></div>`;
-  const foot=(n,t)=>`<div class="rf"><span>${co}</span><span>صفحة ${n} من ${t}</span></div>`;
+  const head=`<div class="rh"><div><h1>${co}</h1><div>تقرير سير العمل · ${esc(p.name)} · ${fmtD(now,{day:'numeric',month:'long',year:'numeric'})}</div></div><img src="logo.png" alt=""></div>`;
+  const foot=(n,t)=>`<div class="rf"><span>${co}${D.settings.address?' · '+esc(D.settings.address):''}${D.settings.phone?' · جوال: <span class="num">'+esc(D.settings.phone)+'</span>':''}</span><span>صفحة ${n} من ${t}</span></div>`;
   const pages=[];for(let i=0;i<photos.length;i+=4)pages.push(photos.slice(i,i+4));const tot=1+pages.length;
-  let h=`<div class="rp">${head}<div class="rb"><div class="big"><b>${c.prog}%</b><div><div style="font-size:14px;color:#5e6873">نسبة الإنجاز الكلية</div><div style="font:800 20px Cairo">${cs?'المرحلة الحالية: '+esc(cs.name):'اكتمل المشروع'}</div></div></div>
+  let h=`<div class="rp">${head}<div class="rb"><div class="big"><b>${c.prog}%</b><div><div style="font-size:14px;color:#5e6873">نسبة الإنجاز الكلية</div><div style="font:700 20px 'Readex Pro'">${cs?'المرحلة الحالية: '+esc(cs.name):'اكتمل المشروع'}</div></div></div>
   <h2>مراحل المشروع</h2><table><thead><tr><th>#</th><th>المرحلة</th><th>الحالة</th><th style="width:34%">الإنجاز</th></tr></thead><tbody>${p.stages.map((s,k)=>{const pr=s.status==='done'?100:+s.progress||0;return`<tr><td>${k+1}</td><td>${esc(s.name)}</td><td>${STAT[s.status]}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar ${s.status==='done'?'ok':''}" style="flex:1"><i style="width:${pr}%"></i></div><span class="num">${pr}%</span></div></td></tr>`}).join('')}</tbody></table>
   ${rep.due&&g&&g.kind!=='soon'?`<div class="due"><b>الدفعة المطلوبة:</b> ${Math.round(g.amt).toLocaleString('en-US')} ${esc(D.settings.currency)} ${g.next?`للبدء في مرحلة «${esc(g.next.name)}»`:'لإتمام التسليم'}</div>`:''}
   <h2>جدول العمل القادم</h2>${ap.length?`<table><tbody>${ap.slice(0,8).map(a=>`<tr><td class="num" style="width:150px">${fmtD(a.date,{weekday:'short',day:'numeric',month:'short'})} ${esc(a.time||'')}</td><td>${esc(a.task)}</td></tr>`).join('')}</tbody></table>`:'<p>لا توجد أعمال مجدولة في هذه الفترة.</p>'}
@@ -360,7 +360,7 @@ async function makePDF(btn){const p=P(pid);btn.disabled=true;btn.textContent='ج
     const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});const pages=[...wrap.querySelectorAll('.rp')];
     for(let i=0;i<pages.length;i++){btn.textContent=`صفحة ${i+1} من ${pages.length}…`;const cv=await window.html2canvas(pages[i],{scale:2,useCORS:true,backgroundColor:'#ffffff'});if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.85),'JPEG',0,0,210,297)}
     const name=`تقرير ${p.name} ${today()}.pdf`.replace(/[\\/:*?"<>|]/g,'-');const blob=pdf.output('blob');const file=new File([blob],name,{type:'application/pdf'});
-    const text=`السلام عليكم ${p.name}، مرفق تقرير سير العمل في مشروعكم بتاريخ ${fmtD(today())}. – ${D.settings.company}`;
+    const text=`السلام عليكم ${p.name}، مرفق تقرير سير العمل في مشروعكم بتاريخ ${fmtD(today())}. – ${D.settings.company}${D.settings.phone?' – للتواصل: '+D.settings.phone:''}`;
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name,text})}catch(e){if(e.name!=='AbortError')throw e}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();const w=wa(p,text);toast('تم تنزيل التقرير. أرسله للعميل بالواتساب كملف مرفق.');if(w)setTimeout(()=>{if(confirm('فتح محادثة العميل في واتساب لإرفاق الملف؟'))window.open(w,'_blank')},600)}}
   catch(e){toast(e.message||'تعذّر إنشاء التقرير',1)}finally{btn.disabled=false;btn.textContent='إنشاء PDF وإرساله'}}
@@ -436,7 +436,7 @@ function fAddUser(){openForm('إضافة مشرف',[{k:'full_name',l:'الاسم
     if(o.projects.length)await q(sb.from('project_supervisors').insert(o.projects.map(project_id=>({project_id,user_id:r.id}))));await load();
     const link=location.origin+location.pathname;const t=`أهلاً ${o.full_name}، هذا رابط نظام متابعة المشاريع:\n${link}\nاسم المستخدم: ${o.username.toLowerCase()}\nكلمة المرور: ${o.password}`;
     setTimeout(()=>openForm('تمت إضافة المشرف',[],{},null,null,`<p>أرسل له بيانات الدخول:</p><textarea class="inp" rows="5" readonly id="cred">${esc(t)}</textarea><div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="btn p" type="button" data-act="copycred">نسخ</button></div>`),50)},null,'','إضافة')}
-function fSettings(){openForm('الإعدادات',[{k:'company',l:'اسم المؤسسة',req:1,w:1},{k:'currency',l:'العملة'}],D.settings,async o=>{await q(sb.from('settings').update({company:o.company,currency:o.currency||'ر.س'}).eq('id',1));Object.assign(D.settings,o)})}
+function fSettings(){openForm('الإعدادات',[{k:'company',l:'اسم المؤسسة',req:1,w:1},{k:'address',l:'العنوان'},{k:'phone',l:'رقم التواصل',t:'tel'},{k:'currency',l:'العملة'}],D.settings,async o=>{await q(sb.from('settings').update({company:o.company,address:o.address||null,phone:o.phone||null,currency:o.currency||'ر.س'}).eq('id',1));Object.assign(D.settings,o)})}
 function confirmBox(title,html,label,fnc){openForm(title,[],{},fnc,null,html,label)}
 async function copy(t,btn){try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(()=>btn.textContent=o,1600)}}catch(e){toast('تعذّر النسخ',1)}}
 /* ---------- events ---------- */
