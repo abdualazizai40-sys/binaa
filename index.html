@@ -585,7 +585,7 @@ const METHODS={a:{l:'الأعمدة ← السقف ← البلك'},b:{l:'الأ
 const FLOORS=[['','دور أرضي فقط',[]],['1','أرضي + دور أول',['الدور الأول']],['1a','أرضي + دور أول + ملحق علوي',['الدور الأول','الملحق العلوي']],['a','أرضي + ملحق علوي',['الملحق العلوي']],['12','أرضي + دور أول + دور ثاني',['الدور الأول','الدور الثاني']],['12a','أرضي + دور أول + دور ثاني + ملحق',['الدور الأول','الدور الثاني','الملحق العلوي']]];
 function floorStages(name,meth,w){const col=['أعمدة '+name,w[0],'s4'],roof=['سقف '+name,w[1],'s6'],blk=['بناء بلك '+name,w[2],'s5'];return meth==='b'?[col,blk,roof]:[col,roof,blk]}
 function buildStages(meth,fk){const extra=(FLOORS.find(f=>f[0]===fk)||FLOORS[0])[2];
-  const L=[['الحفر والقواعد وقواعد السور والدفان',15,'s1'],['بلك كرسي الميدة',10,'s2'],['الميدة',15,'s3'],...floorStages('الدور الأرضي',meth,[10,20,10]),...extra.flatMap(n=>floorStages(n,meth,/ملحق/.test(n)?[5,10,5]:[8,15,8])),['بيت الدرج والستارة',10],['السور فوق الأرض والتسليم',10]];
+  const L=[['الحفر والقواعد وقواعد السور والدفان',15,'s1'],['بلك كرسي الميدة',10,'s2'],['الميدة',15,'s3'],...floorStages('الدور الأرضي',meth,[10,20,10]),...extra.flatMap(n=>floorStages(n,meth,/ملحق/.test(n)?[5,10,5]:[8,15,8])),...floorStages('بيت الدرج',meth,[3,4,3]),['الستارة',5],['السور فوق الأرض والتسليم',10]];
   const T=L.reduce((t,x)=>t+x[1],0);return L.map(x=>[x[0],x[1]/T,x[2]])}
 let DEF_ST=buildStages('a','');
 function fillAmounts(c){let used=0;IE.rows.forEach((r,i)=>{if(!c){r.amount='';return}r.amount=i===IE.rows.length-1?c-used:Math.round(c*DEF_ST[i][1]);used+=r.amount;r.auto=1})}
@@ -668,7 +668,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
    togph(){rep.photos.has(sid)?rep.photos.delete(sid):rep.photos.add(sid);const y=scrollY;render();scrollTo(0,y)},
    async delatt(){const at=p.atts.find(x=>x.id===sid);confirmBox('حذف الملف؟','<p>سيُحذف نهائياً.</p>','احذف',async()=>{await sb.storage.from('files').remove([at.path]);await q(sb.from('attachments').delete().eq('id',at.id));p.atts=p.atts.filter(x=>x!==at);closeLB()})},
    mkpdf(){makePDF(el)},
-   addfloor(){const def=p.stages.find(s=>/بيت الدرج|السور فوق|السور وتسليم/.test(s.name));openForm('إضافة دور أو ملحق إلى '+p.name,[{k:'name',l:'اسم الدور',req:1,w:1,d:'الدور الأول'},{k:'meth',l:'طريقة التنفيذ',t:'select',o:Object.entries(METHODS).map(([k,v])=>[k,v.l])},{k:'before',l:'يُضاف قبل مرحلة',t:'select',o:[...p.stages.map(s=>[s.id,s.name]),['','في آخر المشروع']]}],{name:'الدور الأول',meth:'a',before:def?def.id:''},
+   addfloor(){const def=p.stages.find(s=>/بيت الدرج|الستارة|السور فوق|السور وتسليم/.test(s.name));openForm('إضافة دور أو ملحق إلى '+p.name,[{k:'name',l:'اسم الدور',req:1,w:1,d:'الدور الأول'},{k:'meth',l:'طريقة التنفيذ',t:'select',o:Object.entries(METHODS).map(([k,v])=>[k,v.l])},{k:'before',l:'يُضاف قبل مرحلة',t:'select',o:[...p.stages.map(s=>[s.id,s.name]),['','في آخر المشروع']]}],{name:'الدور الأول',meth:'a',before:def?def.id:''},
      async o=>{const at=o.before?p.stages.findIndex(s=>s.id===o.before):p.stages.length;const add=floorStages(o.name.trim(),o.meth,[1,1,1]).map(([nm,,tp])=>({id:uuid(),project_id:p.id,name:nm,status:'todo',progress:0,tpl:tp}));
        const all=[...p.stages.slice(0,at),...add,...p.stages.slice(at)];all.forEach((s,k)=>s.idx=k);
        await q(sb.from('stages').insert(add.map(s=>({id:s.id,project_id:s.project_id,idx:s.idx,name:s.name,status:s.status,progress:0,tpl:s.tpl}))));await q(sb.from('stage_fin').insert(add.map(s=>({stage_id:s.id,due:0,budget:0}))));
