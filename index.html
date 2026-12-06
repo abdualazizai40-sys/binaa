@@ -151,7 +151,7 @@ const T1={title:'المرحلة الأولى — الحفر والقواعد و�
   {k:'tazan',n:'خشب التزان',m:'inv',f:[N('clean','نظيف'),N('worn','متهالك'),N('tafash','طفش')]},
   {k:'qumut',n:'القمط',m:'inv',f:[N('count','العدد')]}]],
  ['المياه',[
-  {k:'rash',n:'رش الماء',m:'cost',f:[N('times','عدد المراحل (مرات الرش)')]},
+  {k:'rash',n:'تكلفة رش الماء',m:'cost',f:[N('times','عدد المراحل (مرات الرش)')]},
   {k:'wayt',n:'وايتات الماء',m:'cost',f:[N('count','عدد الوايتات'),N('tons','سعة الوايت (طن)',['6','12','18','32'])],hint:r=>'إجمالي الماء: '+r.reduce((t,x)=>t+(+x.count||0)*(+x.tons||0),0).toLocaleString('en-US')+' طن'}]],
  ['الحديد والخرسانة والعزل',[
   {k:'iron',n:'الحديد',m:'cost',rep:1,f:[N('qty','الكمية (طن)'),X('size','المقاس',['8 ملم','10 ملم','12 ملم','14 ملم','16 ملم','18 ملم','20 ملم','25 ملم']),X('brand','العلامة التجارية',['سابك','الراجحي','اتفاق','الوطنية','اليمامة'])],hint:r=>'إجمالي الحديد: '+r.reduce((t,x)=>t+(+x.qty||0),0).toLocaleString('en-US')+' طن'},
@@ -208,12 +208,12 @@ const T3={title:'المرحلة الثالثة — الميدة',groups:[
  ['العمالة',[
   {k:'m3_labor',n:'شغل العامل',m:'cost',rep:1,f:[NOTE]},
   {k:'m3_master',n:'شغل المعلم',m:'cost',rep:1,f:[X('note','اسم المعلم / البيان')]}]],
- ['إنجاز الأعمال',[MS('m3_carp','انتهاء النجار من الأعمال','nh'),MS('m3_smith','انتهاء الحداد من الأعمال','nh'),MS('m3_plumb','انتهاء السباك من الأعمال'),MS('m3_elec','انتهاء الكهربائي من الأعمال'),ENG('m3_eng'),CURE('m3_cure','رش الميدة (5 أيام صباحاً ومساءً)')]]]};
+ ['إنجاز الأعمال',[MS('m3_carp','انتهاء النجار من الأعمال','nh'),MS('m3_smith','انتهاء الحداد من الأعمال','nh'),MS('m3_plumb','انتهاء السباك من الأعمال'),MS('m3_elec','انتهاء الكهربائي من الأعمال'),ENG('m3_eng'),{k:'m3_rash',n:'تكلفة رش الماء',m:'cost',rep:1,f:[N('count','عدد الوايتات'),N('tons','سعة الوايت (طن)',['6','12','18','32'])]},CURE('m3_cure','رش الميدة (5 أيام صباحاً ومساءً)')]]]};
 /* ---------- أعمدة الدور الأرضي ---------- */
 const T4={title:'أعمدة الدور الأرضي',groups:[
  ['الخشب',[{k:'c4_woodtrip',n:'مشوار تنزيل الخشب',m:'cost',f:[NOTE]},WQ('c4_plywood','خشب البليود'),WQ('c4_tazan','خشب التزان'),WQ('c4_marabee','خشب المرابيع'),{k:'c4_qumut',n:'القمط',m:'inv',f:[N('count','العدد')]}]],
  ['المواد',[{k:'c4_iron',n:'الحديد',m:'cost',rep:1,f:IRONF,hint:ironHint},{k:'c4_biscuit',n:'البسكوت الخرساني',m:'qp',f:[N('q','العدد'),N('p','سعر الحبة')]},{k:'c4_nails',n:'المسامير',m:'qp',f:[N('q','عدد الكراتين'),N('p','سعر الكرتون')]},{k:'c4_wire',n:'سلك الربط',m:'qp',f:[N('q','عدد الربطات'),N('p','سعر الربطة')]},{k:'c4_concrete',n:'الخرسانة',m:'qp',rep:1,f:CONCF,hint:concHint}]],
- ['إنجاز الأعمال',[MS('c4_smith','انتهاء الحداد من الأعمال','ch'),MS('c4_carp','انتهاء النجار من الأعمال','ch'),ENG('c4_eng'),CURE('c4_cure','رش الأعمدة (5 أيام صباحاً ومساءً)')]]]};
+ ['إنجاز الأعمال',[MS('c4_smith','انتهاء الحداد من الأعمال','ch'),MS('c4_carp','انتهاء النجار من الأعمال','ch'),ENG('c4_eng'),{k:'c4_rash',n:'تكلفة رش الماء',m:'cost',rep:1,f:[N('count','عدد الوايتات'),N('tons','سعة الوايت (طن)',['6','12','18','32'])]},CURE('c4_cure','رش الأعمدة (5 أيام صباحاً ومساءً)')]]]};
 /* ---------- بناء البلك للدور الأرضي ---------- */
 const T5={title:'بناء البلك للدور الأرضي',groups:[
  ['المواد',[{k:'b5_block',n:'البلك',m:'cost',rep:1,f:BLOCKF},{k:'b5_angle',n:'الزوايا',m:'qp',f:[N('q','الكمية'),N('p','السعر')]},{k:'b5_chair',n:'كرسي البلك',m:'qp',f:[N('q','الكمية'),N('p','السعر')]},{k:'b5_cement',n:'الإسمنت',m:'qp',f:[N('q','عدد الأكياس'),N('p','سعر الكيس')]},
@@ -225,7 +225,7 @@ const T6={title:'سقف الدور الأرضي',groups:[
  ['الخشب',[{k:'r6_woodtrip',n:'مشوار تنزيل الخشب',m:'cost',f:[NOTE]},WQ('r6_plywood','خشب البليود'),WQ('r6_tazan','خشب التزان'),WQ('r6_marabee','خشب المرابيع'),{k:'r6_qumut',n:'القمط',m:'inv',f:[N('count','العدد')]},{k:'r6_jacks',n:'الجكات',m:'inv',f:[N('clean','سليمة'),N('worn','تالفة')]}]],
  ['المواد',[{k:'r6_iron',n:'الحديد',m:'cost',rep:1,f:IRONF,hint:ironHint},{k:'r6_biscuit',n:'البسكوت الخرساني',m:'qp',f:[N('q','العدد'),N('p','سعر الحبة')]},{k:'r6_nails',n:'المسامير',m:'qp',f:[N('q','عدد الكراتين'),N('p','سعر الكرتون')]},{k:'r6_wire',n:'سلك الربط',m:'qp',f:[N('q','عدد الربطات'),N('p','سعر الربطة')]},
   {k:'r6_foam',n:'البلك الرهدي أو الفلين',m:'qp',rep:1,f:[SL('type','النوع',['بلك رهدي','فلين']),N('q','الكمية'),N('p','السعر')]},{k:'r6_concrete',n:'الخرسانة',m:'qp',rep:1,f:CONCF,hint:concHint}]],
- ['إنجاز الأعمال',[MS('r6_smith','انتهاء الحداد من الأعمال','rh'),MS('r6_carp','انتهاء النجار من الأعمال','rh'),ENG('r6_eng'),CURE('r6_cure','رش السقف (5 أيام صباحاً ومساءً)')]]]};
+ ['إنجاز الأعمال',[MS('r6_smith','انتهاء الحداد من الأعمال','rh'),MS('r6_carp','انتهاء النجار من الأعمال','rh'),ENG('r6_eng'),{k:'r6_rash',n:'تكلفة رش الماء',m:'cost',rep:1,f:[N('count','عدد الوايتات'),N('tons','سعة الوايت (طن)',['6','12','18','32'])]},CURE('r6_cure','رش السقف (5 أيام صباحاً ومساءً)')]]]};
 const TPLS={s1:T1,s2:T2,s3:T3,s4:T4,s5:T5,s6:T6};
 const ITEMS={},GROUP={};Object.values(TPLS).forEach(T=>T.groups.forEach(([g,its])=>its.forEach(it=>{ITEMS[it.k]=it;GROUP[it.k]=g})));
 function regCustom(c){const it={k:'c_'+c.id,n:c.name,m:c.mode,rep:c.mode==='cost'?1:0,f:c.mode==='inv'?[N('count','العدد'),NOTE]:[NOTE],custom:c};ITEMS[it.k]=it;GROUP[it.k]='أعمال إضافية';return it}
@@ -432,7 +432,7 @@ function users(){const L=D.profiles.slice().sort((a,b)=>a.role<b.role?-1:1);cons
 const MAT=[{n:'البلك',u:'حبة',src:[['block','qty'],['b2_block','qty'],['b5_block','qty']]},{n:'الحديد',u:'طن',src:[['iron','qty'],['m3_iron','qty'],['c4_iron','qty'],['r6_iron','qty']]},{n:'الخرسانة',u:'م³',src:[['concrete','q'],['m3_concrete','q'],['c4_concrete','q'],['r6_concrete','q']]},
  {n:'الإسمنت',u:'كيس',src:[['cement','qty'],['b2_cement','q'],['b5_cement','q']]},{n:'البطحاء',u:'نقلة',src:[['batha','qty'],['b2_batha','qty'],['b5_batha','qty']]},{n:'الزوايا',u:'',src:[['b5_angle','q']]},{n:'كرسي البلك',u:'',src:[['b5_chair','q']]},{n:'البلك الرهدي / الفلين',u:'',src:[['r6_foam','q']]},{n:'رد الماء',u:'طن',src:[['b5_water','q']]},{n:'الصبيص',u:'',src:[['sabees','qty']]},
  {n:'مواد العزل',u:'',src:[['barrels','q'],['m3_insul','q']]},{n:'الرولات',u:'رول',src:[['rolls','q']]},{n:'البسكوت الخرساني',u:'حبة',src:[['m3_biscuit','q'],['c4_biscuit','q'],['r6_biscuit','q']]},{n:'مواسير الصرف',u:'ماسورة',src:[['m3_pipes','q']]},
- {n:'المسامير',u:'كرتون',src:[['nails','q'],['m3_nails','q'],['c4_nails','q'],['r6_nails','q']]},{n:'سلك الربط',u:'ربطة',src:[['wire','q'],['m3_wire','q'],['c4_wire','q'],['r6_wire','q']]},{n:'وايتات الماء',u:'وايت',src:[['wayt','count']]},
+ {n:'المسامير',u:'كرتون',src:[['nails','q'],['m3_nails','q'],['c4_nails','q'],['r6_nails','q']]},{n:'سلك الربط',u:'ربطة',src:[['wire','q'],['m3_wire','q'],['c4_wire','q'],['r6_wire','q']]},{n:'وايتات الماء',u:'وايت',src:[['wayt','count'],['m3_rash','count'],['c4_rash','count'],['r6_rash','count']]},{n:'تكلفة رش الماء',u:'',src:[['rash','']]},
  {n:'اليد العاملة',u:'',src:[['labor','q'],['b2_labor',''],['m3_labor',''],['b5_labor','']]},{n:'المعلم / الصنايعي',u:'',src:[['craftsman',''],['b2_master',''],['m3_master',''],['b5_master','']]},{n:'مشاوير تنزيل الخشب',u:'',src:[['woodtrip',''],['m3_woodtrip',''],['c4_woodtrip',''],['r6_woodtrip','']]}];
 const WOOD=[{n:'البليود',k:['plywood','m3_plywood','c4_plywood','r6_plywood']},{n:'المرابيع',k:['marabee','m3_marabee','c4_marabee','r6_marabee']},{n:'التزان',k:['tazan','m3_tazan','c4_tazan','r6_tazan']},{n:'القمط',k:['qumut','m3_qumut','c4_qumut','r6_qumut']},{n:'الجكات',k:['r6_jacks']}];
 function matsView(p){if(!p){view='projects';return projects()}const st=p.stages;
