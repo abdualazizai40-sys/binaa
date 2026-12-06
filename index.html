@@ -168,13 +168,45 @@ const T1={title:'المرحلة الأولى — الحفر والقواعد و�
   {k:'hosh',n:'دفان الحوش',m:'cost',rep:1,f:[X('type','نوع الدفان',['من نفس الأرض','صبيص','رمل','طين','بطحاء']),SL('measure','القياس',LOADS),N('qty','الكمية')]},
   {k:'fillEquip',n:'معدات الدفن',m:'cost',rep:1,f:[X('equip','نوع المعدة',EQ),X('dur','المدة')]},
   {k:'fillWater',n:'رش أو غمر الدفان بالماء',m:'cost',f:[SL('method','الطريقة',['رش','غمر']),N('times','عدد المرات')]}]]]};
-const ITEMS={},GROUP={};T1.groups.forEach(([g,its])=>its.forEach(it=>{ITEMS[it.k]=it;GROUP[it.k]=g}));
+/* ---------- المرحلة الثانية: بلك كرسي الميدة ---------- */
+const MS=(k,n,par)=>({k,n,m:'ms',f:[],par});
+const BLOCKF=[X('type','النوع',['مصمت','مفرغ','معزول','حراري']),X('size','المقاس',['10 سم','15 سم','20 سم','25 سم','30 سم']),N('qty','العدد')];
+const T2={title:'المرحلة الثانية — بلك كرسي الميدة',groups:[
+ ['المواد',[
+  {k:'b2_block',n:'البلك',m:'cost',rep:1,f:BLOCKF},
+  {k:'b2_cement',n:'الإسمنت',m:'qp',f:[N('q','عدد الأكياس'),N('p','سعر الكيس')]},
+  {k:'b2_batha',n:'البطحاء',m:'cost',rep:1,f:[X('type','النوع',['بطحاء ناعمة','بطحاء خشنة','بطحاء مغسولة','بطحاء مخلوطة']),SL('measure','القياس',['قلاب صغير','قلاب سقس','تريلا']),N('qty','عدد النقلات')]}]],
+ ['العمالة',[
+  {k:'b2_labor',n:'شغل العمالة',m:'cost',rep:1,f:[NOTE]},
+  {k:'b2_master',n:'شغل المعلم',m:'cost',rep:1,f:[X('note','اسم المعلم / البيان')]}]],
+ ['إنجاز العمل',[MS('b2_done','انتهاء البناء من أعمال بلك الكرسي')]]]};
+/* ---------- المرحلة الثالثة: الميدة ---------- */
+const T3={title:'المرحلة الثالثة — الميدة',groups:[
+ ['الخشب',[
+  {k:'m3_woodtrip',n:'مشوار تنزيل الخشب',m:'cost',f:[NOTE]},
+  {k:'m3_plywood',n:'خشب البليود',m:'inv',f:[N('clean','نظيف'),N('worn','متهالك')]},
+  {k:'m3_tazan',n:'خشب التزان',m:'inv',f:[N('clean','نظيف'),N('worn','متهالك'),N('tafash','طفش')]},
+  {k:'m3_marabee',n:'خشب المرابيع',m:'inv',f:[N('clean','نظيف'),N('worn','متهالك'),N('tafash','طفش')]},
+  {k:'m3_qumut',n:'القمط',m:'inv',f:[N('count','العدد')]}]],
+ ['المواد',[
+  {k:'m3_iron',n:'الحديد',m:'cost',rep:1,f:[N('qty','الكمية (طن)'),X('size','المقاس',['8 ملم','10 ملم','12 ملم','14 ملم','16 ملم','18 ملم','20 ملم','25 ملم']),X('brand','النوع / العلامة',['سابك','الراجحي','اتفاق','الوطنية','اليمامة'])],hint:r=>'إجمالي الحديد: '+r.reduce((t,x)=>t+(+x.qty||0),0).toLocaleString('en-US')+' طن'},
+  {k:'m3_concrete',n:'الخرسانة',m:'qp',rep:1,f:[SL('type','النوع',['7 كيس','8 كيس','9 كيس','C25','C30','C35']),SL('ice','الثلج',['بدون ثلج','مع ثلج']),N('q','الكمية (م³)'),N('p','سعر المتر')],hint:r=>'إجمالي الخرسانة: '+r.reduce((t,x)=>t+(+x.q||0),0).toLocaleString('en-US')+' م³'},
+  {k:'m3_biscuit',n:'البسكوت الخرساني',m:'qp',f:[N('q','العدد'),N('p','سعر الحبة')]},
+  {k:'m3_nails',n:'المسامير',m:'qp',f:[N('q','عدد الكراتين'),N('p','سعر الكرتون')]},
+  {k:'m3_wire',n:'سلك الربط',m:'qp',f:[N('q','عدد الربطات'),N('p','سعر الربطة')]},
+  {k:'m3_pipes',n:'مواسير الصرف',m:'qp',rep:1,f:[X('size','المقاس (بوصة)',['2 بوصة','3 بوصة','4 بوصة','6 بوصة']),N('q','العدد'),N('p','سعر الماسورة')]}]],
+ ['العمالة',[
+  {k:'m3_labor',n:'شغل العامل',m:'cost',rep:1,f:[NOTE]},
+  {k:'m3_master',n:'شغل المعلم',m:'cost',rep:1,f:[X('note','اسم المعلم / البيان')]}]],
+ ['إنجاز الأعمال',[MS('m3_carp','انتهاء النجار من الأعمال','nh'),MS('m3_smith','انتهاء الحداد من الأعمال','nh'),MS('m3_plumb','انتهاء السباك من الأعمال'),MS('m3_elec','انتهاء الكهربائي من الأعمال')]]]};
+const TPLS={s1:T1,s2:T2,s3:T3};
+const ITEMS={},GROUP={};Object.values(TPLS).forEach(T=>T.groups.forEach(([g,its])=>its.forEach(it=>{ITEMS[it.k]=it;GROUP[it.k]=g})));
 function regCustom(c){const it={k:'c_'+c.id,n:c.name,m:c.mode,rep:c.mode==='cost'?1:0,f:c.mode==='inv'?[N('count','العدد'),NOTE]:[NOTE],custom:c};ITEMS[it.k]=it;GROUP[it.k]='أعمال إضافية';return it}
 const fieldsOf=it=>it.m==='cost'?[...it.f,{k:'cost',l:'التكلفة',t:'n',c:1}]:it.f;
 const rowCost=(it,r)=>it.m==='qp'?(+r.q||0)*(+r.p||0):it.m==='cost'?(+r.cost||0):0;
 const itemCost=(s,it)=>(s.items[it.k]||[]).reduce((t,r)=>t+rowCost(it,r),0);
 const itemsCost=s=>Object.keys(s.items).reduce((t,k)=>t+(ITEMS[k]?itemCost(s,ITEMS[k]):0),0);
-const tplOf=(p,s)=>s.tpl==='s1'||(!s.tpl&&p.stages[0]===s)?T1:null;
+const tplOf=(p,s)=>TPLS[s.tpl]||(!s.tpl&&p.stages[0]===s?T1:null);
 const stageActual=(p,s)=>sum(p.expenses.filter(e=>e.stage_id===s.id),'amount')+itemsCost(s);
 /* ---------- helpers: toast, save state ---------- */
 let tt;function toast(t,err){const e=document.getElementById('toast');e.textContent=t;e.className='toast on'+(err?' err':'');clearTimeout(tt);tt=setTimeout(()=>e.className='toast',err?6000:2200)}
@@ -299,20 +331,20 @@ function stageView(p){const s=p&&p.stages.find(x=>x.id===stId);if(!s){view=p?'pr
   const top=`<button class="back" data-act="open" data-id="${p.id}">→ ${esc(p.name)}</button><div class="head"><div><h2 style="font-size:clamp(22px,3.2vw,34px)">المرحلة ${k+1}: ${esc(s.name)}</h2><div class="mut">${tp?esc(tp.title)+' · ':''}${STAT[s.status]} ${s.status==='doing'?esc(s.progress)+'%':''} · ${fmtD(s.start)} ← ${fmtD(s.end)}</div></div><button class="btn" data-act="editstage" data-id="${p.id}" data-s="${s.id}">تحديث الحالة والإنجاز</button></div>
   <div class="kpis"><div class="kpi"><b id="k-items">${m(itemsCost(s))}</b><span>تكلفة البنود</span></div><div class="kpi"><b>${m(ex)}</b><span>مصروفات أخرى على المرحلة</span></div><div class="kpi"><b id="k-total">${m(stageActual(p,s))}</b><span>إجمالي التكلفة الفعلية</span></div>${mg?`<div class="kpi"><b>${m(s.budget)}</b><span>التكلفة التقديرية</span></div><div class="kpi"><b>${m(stageDue(p,s))}</b><span>دفعة العميل قبل هذه المرحلة</span></div>`:''}</div>
   <section><div class="head"><h2>صور المرحلة (${photos.length})</h2><label class="btn p">+ رفع صور<input type="file" accept="image/*" multiple hidden data-up="photo" data-id="${p.id}" data-stage="${s.id}"></label></div>${gallery(photos,p)}</section>`;
-  const nxb=s.status!=='done'?posHTML(p):'';
+  const nxb=s.status!=='done'?posHTML(p,false,s):'';
   const cnt=()=>{const c=stageCounts(p,s);return c.n?`<div class="kpis" style="margin-top:-8px"><div class="kpi"><b>${c.done} / ${c.n}</b><span>أعمال منتهية</span></div><div class="kpi"><b>${c.doing}</b><span>أعمال جارٍ العمل فيها</span></div><div class="kpi"><b>${c.todo}</b><span>أعمال لم تبدأ</span></div></div>`:''};
-  if(!tp)return top+nxb+cnt()+customSection(p,s,true)+`<div class="empty">قائمة أعمال هذه المرحلة ستُضاف في الخطوات القادمة. وإلى ذلك الحين أضف أعمالها من زر «+ عمل إضافي».${mg?'<br><button class="btn" style="margin-top:10px" data-act="usetpl">استخدم بنود المرحلة الأولى لهذه المرحلة</button>':''}</div>`;
+  if(!tp)return top+nxb+cnt()+customSection(p,s,true)+`<div class="empty">قائمة أعمال هذه المرحلة ستُضاف في الخطوات القادمة. وإلى ذلك الحين أضف أعمالها من زر «+ عمل إضافي».${mg?'<br><button class="btn" style="margin-top:10px" data-act="usetpl">اختر قائمة أعمال جاهزة لهذه المرحلة</button>':''}</div>`;
   const inv=tp.groups.flatMap(g=>g[1]).filter(it=>it.m==='inv');
   return top+`${nxb}${cnt()}<p class="note">لكل بند: اضغط «تم البدء» عند بدء العمل فيه و«تم الانتهاء» عند إنجازه، وأضف صورة وملاحظة. نسبة إنجاز المرحلة تُحسب تلقائياً من البنود. اكتب في الخانات مباشرة، والحفظ تلقائي. البنود المكتوب عليها «حصر» للعدّ فقط بدون سعر. أرفق فاتورة كل بند من زر «إرفاق فاتورة» تحته.</p>
   ${tp.groups.map(([g,its],gi)=>`<section><div class="gh"><h2><span class="n">${gi+1}</span>${esc(g)}</h2>${its.some(it=>it.m!=='inv')?`<b class="num" id="gt-${gi}">${m(its.reduce((t,it)=>t+itemCost(s,it),0))}</b>`:''}</div><div class="its">${its.map(it=>itemCard(p,s,it)).join('')}</div></section>`).join('')}
   ${customSection(p,s)}
   <div class="grid2"><section><h2>ملخص التكلفة حسب المجموعة</h2>${tp.groups.map(([g,its],gi)=>its.some(it=>it.m!=='inv')?`<div class="pr" style="border-bottom:1px solid var(--line);padding-bottom:6px"><span>${esc(g)}</span><b id="gs-${gi}">${m(its.reduce((t,it)=>t+itemCost(s,it),0))}</b></div>`:'').join('')}${s.custom.some(i=>i.m==='cost')?`<div class="pr" style="border-bottom:1px solid var(--line);padding-bottom:6px"><span>أعمال إضافية</span><b id="gs-c">${m(s.custom.reduce((t,it)=>t+itemCost(s,it),0))}</b></div>`:''}<div class="pr" style="font-size:17px"><b>الإجمالي</b><b id="gs-all">${m(itemsCost(s))}</b></div>${mg&&s.budget?`<p class="note" id="gs-cmp">${cmpTxt(s)}</p>`:''}</section>
-  <section><h2>حصر الخشب والقمط</h2><div class="tw"><table><thead><tr><th>الصنف</th><th class="r">نظيف</th><th class="r">متهالك</th><th class="r">طفش</th><th class="r">الإجمالي</th></tr></thead><tbody id="invt">${invRows(s,inv)}</tbody></table></div></section></div>`}
+  ${inv.length?`<section><h2>حصر الخشب والقمط</h2><div class="tw"><table><thead><tr><th>الصنف</th><th class="r">نظيف</th><th class="r">متهالك</th><th class="r">طفش</th><th class="r">الإجمالي</th></tr></thead><tbody id="invt">${invRows(s,inv)}</tbody></table></div></section>`:''}</div>`}
 const cmpTxt=s=>{const d=itemsCost(s)-(+s.budget||0);return d>0?`تجاوزت البنود التكلفة التقديرية بـ ${m(d)}`:`المتبقي من التكلفة التقديرية: ${m(-d)}`};
-function invRows(s,inv){return inv.map(it=>{const r=(s.items[it.k]||[])[0]||{};const c=it.k==='qumut';const v=x=>c?'—':Math.round(+r[x]||0).toLocaleString('en-US');const tot=c?(+r.count||0):(+r.clean||0)+(+r.worn||0)+(+r.tafash||0);
+function invRows(s,inv){return inv.map(it=>{const r=(s.items[it.k]||[])[0]||{};const c=it.f.length===1&&it.f[0].k==='count';const v=x=>c?'—':Math.round(+r[x]||0).toLocaleString('en-US');const tot=c?(+r.count||0):(+r.clean||0)+(+r.worn||0)+(+r.tafash||0);
   return`<tr><td>${esc(it.n)}</td><td class="r num">${v('clean')}</td><td class="r num">${v('worn')}</td><td class="r num">${it.f.some(f=>f.k==='tafash')?v('tafash'):'—'}</td><td class="r num"><b>${tot.toLocaleString('en-US')}</b></td></tr>`}).join('')}
 function itemCard(p,s,it){const rows=(s.items[it.k]||[]).length?s.items[it.k]:[{}];const fs=fieldsOf(it);
-  const pr=s.prog[it.k]||{status:'todo'};const isNext=(()=>{const w=workPos(p);return w.nx&&w.s===s&&w.nx.k===it.k})();return`<div id="card-${it.k}" class="it ${it.m==='inv'?'inv':''} st-${pr.status}${isNext?' nextw':''}"><div class="ith"><h3>${isNext?'<span class="tag" style="background:var(--gold);color:#1b261e;display:inline-block">التالي</span>':''}${esc(it.n)}</h3><span style="display:flex;gap:8px;align-items:center">${it.m==='inv'?'<span class="tag">حصر</span>':`<b id="ic-${it.k}">${m(itemCost(s,it))}</b>`}${it.custom&&(M()||it.custom.created_by===me.id)?`<button class="btn s d" style="min-height:30px;padding:2px 8px" data-act="delcustom" data-k="${it.k}">حذف</button>`:''}</span></div>${progHTML(p,s,it,pr)}${rows.map((r,ri)=>`<div class="ir">${fs.map(f=>fieldHTML(it,ri,f,r)).join('')}${it.m==='qp'?`<div class="calc" id="rc-${it.k}-${ri}">= ${m(rowCost(it,r))}</div>`:''}${it.rep&&rows.length>1?`<button class="btn s d" style="align-self:end" data-act="rmrow" data-k="${it.k}" data-r="${ri}">حذف</button>`:''}</div>`).join('')}${it.rep?`<button class="back" data-act="addrow" data-k="${it.k}">+ إضافة سطر</button>`:''}${it.hint?`<div class="note" id="ih-${it.k}">${esc(it.hint(rows))}</div>`:''}${it.m!=='inv'?invChips(p,{stage_id:s.id,caption:it.n}):''}</div>`}
+  const pr=s.prog[it.k]||{status:'todo'};const isNext=(()=>{const w=stagePos(p,s);return w.nx&&(w.nx.k===it.k||(w.alt||[]).some(a=>a.k===it.k))})();return`<div id="card-${it.k}" class="it ${it.m==='inv'?'inv':''} st-${pr.status}${isNext?' nextw':''}"><div class="ith"><h3>${isNext?'<span class="tag" style="background:var(--gold);color:#1b261e;display:inline-block">التالي</span>':''}${esc(it.n)}</h3><span style="display:flex;gap:8px;align-items:center">${it.m==='inv'?'<span class="tag">حصر</span>':it.m==='ms'?'':`<b id="ic-${it.k}">${m(itemCost(s,it))}</b>`}${it.custom&&(M()||it.custom.created_by===me.id)?`<button class="btn s d" style="min-height:30px;padding:2px 8px" data-act="delcustom" data-k="${it.k}">حذف</button>`:''}</span></div>${progHTML(p,s,it,pr)}${(fs.length?rows:[]).map((r,ri)=>`<div class="ir">${fs.map(f=>fieldHTML(it,ri,f,r)).join('')}${it.m==='qp'?`<div class="calc" id="rc-${it.k}-${ri}">= ${m(rowCost(it,r))}</div>`:''}${it.rep&&rows.length>1?`<button class="btn s d" style="align-self:end" data-act="rmrow" data-k="${it.k}" data-r="${ri}">حذف</button>`:''}</div>`).join('')}${it.rep?`<button class="back" data-act="addrow" data-k="${it.k}">+ إضافة سطر</button>`:''}${it.hint?`<div class="note" id="ih-${it.k}">${esc(it.hint(rows))}</div>`:''}${it.m==='cost'||it.m==='qp'?invChips(p,{stage_id:s.id,caption:it.n}):''}</div>`}
 const ST_I={todo:'لم يبدأ',doing:'جارٍ العمل',done:'منتهي'};
 function customSection(p,s,alone){const tot=s.custom.reduce((t,it)=>t+itemCost(s,it),0);
   return`<section><div class="gh"><h2><span class="n">+</span>أعمال إضافية${alone?'':' (خارج القائمة)'}</h2>${s.custom.length?`<b class="num" id="gt-c">${m(tot)}</b>`:''}</div>${s.custom.length?`<div class="its">${s.custom.map(it=>itemCard(p,s,it)).join('')}</div>`:''}<button class="btn p" style="margin-top:12px" data-act="addcustom">+ عمل إضافي</button><p class="note">لأي عمل في الموقع غير موجود في القائمة، يُتابَع مثل باقي الأعمال: بدأ، انتهى، صورة، ملاحظة، وتكلفة.</p></section>`}
@@ -324,15 +356,15 @@ async function setProg(p,s,key,patch){const cur=s.prog[key]||{status:'todo'};con
   const data=await q(sb.from('item_progress').upsert(row,{onConflict:'stage_id,key'}).select().single());s.prog[key]=data;const i=p.progs.findIndex(x=>x.id===data.id);if(i>=0)p.progs[i]=data;else p.progs.push(data);await autoStage(p,s)}
 function stageCounts(p,s){const tp=tplOf(p,s);const keys=[...(tp?tp.groups.flatMap(g=>g[1]).map(i=>i.k):[]),...s.custom.map(i=>i.k)];const c={todo:0,doing:0,done:0,n:keys.length};keys.forEach(k=>c[(s.prog[k]||{status:'todo'}).status]++);return c}
 function seqKeys(p,s){const tp=tplOf(p,s);return[...(tp?tp.groups.flatMap(g=>g[1]):[]),...s.custom].filter(it=>it.m!=='inv')}
-function workPos(p){const st=p.stages;for(const s of st){if(s.status==='done')continue;const L=seqKeys(p,s);if(!L.length)return{s,empty:true};
-    if(L.every(it=>(s.prog[it.k]||{}).status==='done'))return{s,allDone:true};const cur=L.filter(it=>(s.prog[it.k]||{}).status==='doing');const nx=L.find(it=>((s.prog[it.k]||{}).status||'todo')==='todo');
-    if(cur.length||nx)return{s,cur,nx};}return{done:true}}
-function posHTML(p,compact){const w=workPos(p);if(w.done)return compact?'<div class="nxs">اكتملت جميع الأعمال ✓</div>':'';
+function stagePos(p,s){const L=seqKeys(p,s);if(!L.length)return{s,empty:true};if(L.every(it=>(s.prog[it.k]||{}).status==='done'))return{s,allDone:true};
+  const st=it=>(s.prog[it.k]||{}).status||'todo';const cur=L.filter(it=>st(it)==='doing');const nx=L.find(it=>st(it)==='todo');const alt=nx&&nx.par?L.filter(it=>it.par===nx.par&&it!==nx&&st(it)==='todo'):[];return{s,cur,nx,alt}}
+function workPos(p){const a=p.stages.find(s=>s.status==='doing')||p.stages.find(s=>s.status!=='done');return a?stagePos(p,a):{done:true}}
+function posHTML(p,compact,s){const w=s?stagePos(p,s):workPos(p);if(w.done)return compact?'<div class="nxs">اكتملت جميع الأعمال ✓</div>':'';
   if(w.allDone)return compact?`<div class="nxs">اكتملت أعمال <b>${esc(w.s.name)}</b> — بانتظار إنهاء المرحلة</div>`:`<div class="nx"><div style="flex:1;min-width:200px"><b>اكتملت جميع أعمال «${esc(w.s.name)}»</b><div class="l">اضغط «إنهاء المرحلة» للانتقال إلى المرحلة التالية.</div></div><button class="btn s y" data-act="donest" data-id="${p.id}" data-s="${w.s.id}">إنهاء المرحلة</button></div>`;
   if(w.empty)return compact?`<div class="nxs">المرحلة الحالية: <b>${esc(w.s.name)}</b></div>`:'';
-  const cur=w.cur.map(it=>esc(it.n)).join('، ');
-  if(compact)return`<div class="nxs">${cur?`الآن: <b>${cur}</b>`:''}${cur&&w.nx?' · ':''}${w.nx?`التالي: <b>${esc(w.nx.n)}</b>`:''}</div>`;
-  return`<div class="nx"><div style="flex:1;min-width:200px">${cur?`<div><span class="l">جارٍ الآن:</span> <b>${cur}</b></div>`:''}${w.nx?`<div><span class="l">العمل التالي:</span> <b>${esc(w.nx.n)}</b> <span class="l">(${esc(w.s.name)})</span></div>`:'<div><span class="l">بعد انتهاء الأعمال الجارية تكتمل المرحلة.</span></div>'}</div>${w.nx?`<button class="btn s y" data-act="gonext" data-id="${p.id}" data-s="${w.s.id}" data-k="${w.nx.k}">اذهب إليه</button>`:''}</div>`}
+  const cur=w.cur.map(it=>esc(it.n)).join('، ');const nxn=w.nx?[w.nx,...(w.alt||[])].map(it=>esc(it.n)).join(' أو '):'';
+  if(compact)return`<div class="nxs">${cur?`الآن: <b>${cur}</b>`:''}${cur&&w.nx?' · ':''}${w.nx?`التالي: <b>${nxn}</b>`:''}</div>`;
+  return`<div class="nx"><div style="flex:1;min-width:200px">${cur?`<div><span class="l">جارٍ الآن:</span> <b>${cur}</b></div>`:''}${w.nx?`<div><span class="l">العمل التالي:</span> <b>${nxn}</b>${w.alt&&w.alt.length?' <span class="l">(أيهما أولاً)</span>':''} <span class="l">(${esc(w.s.name)})</span></div>`:'<div><span class="l">بعد انتهاء الأعمال الجارية تكتمل المرحلة.</span></div>'}</div>${w.nx?`<button class="btn s y" data-act="gonext" data-id="${p.id}" data-s="${w.s.id}" data-k="${w.nx.k}">اذهب إليه</button>`:''}</div>`}
 async function autoStage(p,s){if(s.status==='done')return;const c=stageCounts(p,s);if(!c.n)return;const pr=Math.round((c.done+c.doing*.5)/c.n*100);const row={};
   const p2=c.done===c.n?100:Math.min(pr,99);if(p2!==+s.progress)row.progress=p2;if(s.status==='todo'&&(c.doing||c.done)){row.status='doing';if(!s.start)row.start=today()}
   if(Object.keys(row).length){await q(sb.from('stages').update(row).eq('id',s.id));Object.assign(s,row)}}
@@ -342,9 +374,9 @@ function fieldHTML(it,ri,f,r){const id=`i-${it.k}-${ri}-${f.k}`,v=r[f.k]??'',at=
   return`<label class="${f.c?'costf':''}">${esc(f.l)}${ctl}</label>`}
 function refreshStage(){const p=P(pid),s=curStage();if(!s)return;const T=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
   Object.values(ITEMS).forEach(it=>{T('ic-'+it.k,m(itemCost(s,it)));const rows=s.items[it.k]||[];rows.forEach((r,ri)=>T(`rc-${it.k}-${ri}`,'= '+m(rowCost(it,r))));if(it.hint)T('ih-'+it.k,esc(it.hint(rows.length?rows:[{}])))});
-  T1.groups.forEach(([g,its],gi)=>{const v=m(its.reduce((t,it)=>t+itemCost(s,it),0));T('gt-'+gi,v);T('gs-'+gi,v)});
+  (tplOf(p,s)||{groups:[]}).groups.forEach(([g,its],gi)=>{const v=m(its.reduce((t,it)=>t+itemCost(s,it),0));T('gt-'+gi,v);T('gs-'+gi,v)});
   T('gs-all',m(itemsCost(s)));{const v=m(s.custom.reduce((t,it)=>t+itemCost(s,it),0));T('gt-c',v);T('gs-c',v)}T('k-items',m(itemsCost(s)));T('k-total',m(stageActual(p,s)));if(s.budget&&M())T('gs-cmp',cmpTxt(s));
-  T('invt',invRows(s,T1.groups.flatMap(g=>g[1]).filter(it=>it.m==='inv')))}
+  T('invt',invRows(s,(tplOf(p,s)||{groups:[]}).groups.flatMap(g=>g[1]).filter(it=>it.m==='inv')))}
 const pend={};
 function saveRow(p,s,key,row){clearTimeout(pend[row.id]);setSave('تغييرات غير محفوظة…');pend[row.id]=setTimeout(()=>{delete pend[row.id];const{id,sort,...data}=row;
   q(sb.from('stage_items').upsert({id,project_id:p.id,stage_id:s.id,key,sort:sort||0,data,cost:rowCost(ITEMS[key],row)})).catch(()=>{})},1200)}
@@ -490,14 +522,14 @@ function fProj(p,init,onCreated){const n=!p;
   async o=>{const row={code:o.code||null,name:o.name,phone:o.phone||null,location:o.location||null,type:o.type||null,start:o.start||null,notes:o.notes||null};
     if(n){const id=uuid();await q(sb.from('projects').insert({id,...row}));await q(sb.from('project_fin').insert({project_id:id,contract:o.contract}));
       const np={id,...row,contract:o.contract,sups:[],stages:[],progs:[],inst:[],payments:[],expenses:[],appts:[],updates:[],atts:[]};D.projects.push(np);const map={};
-      if(document.getElementById('tpl')?.checked){const st=DEF_ST.map(([nm],i)=>({id:uuid(),project_id:id,idx:i,name:nm,status:'todo',progress:0}));st.forEach((s,i)=>map['s'+i]=s.id);
-        await q(sb.from('stages').insert(st));await q(sb.from('stage_fin').insert(st.map(s=>({stage_id:s.id,due:0,budget:0}))));np.stages=st.map(s=>({...s,start:null,end:null,tpl:null,budget:0,items:{},prog:{},custom:[]}))}
+      if(document.getElementById('tpl')?.checked){const st=DEF_ST.map(([nm,,tp],i)=>({id:uuid(),project_id:id,idx:i,name:nm,status:'todo',progress:0,tpl:tp||null}));st.forEach((s,i)=>map['s'+i]=s.id);
+        await q(sb.from('stages').insert(st));await q(sb.from('stage_fin').insert(st.map(s=>({stage_id:s.id,due:0,budget:0}))));np.stages=st.map(s=>({...s,start:null,end:null,budget:0,items:{},prog:{},custom:[]}))}
       await saveInst(np,IE.rows.map(r=>({...r,stage:map[r.stage]||null})));view='project';pid=id;if(onCreated)await onCreated(id)}
     else{await q(sb.from('projects').update(row).eq('id',p.id));await q(sb.from('project_fin').upsert({project_id:p.id,contract:o.contract}));Object.assign(p,row,{contract:o.contract})}},
   n?null:async()=>{await q(sb.from('projects').delete().eq('id',p.id));D.projects=D.projects.filter(x=>x!==p);view='projects'},
   n?`<label class="note" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="tpl" checked style="width:20px;height:20px"> أنشئ المراحل الافتراضية: ${DEF_ST.map(s=>s[0]).join('، ')}</label>`+ieHTML():'');
   if(n){document.getElementById('mbox').style.width='min(900px,100%)';if(init&&init.contract){IE.rows.forEach((r,i)=>{r.amount=Math.round(init.contract*DEF_ST[i][1]);r.auto=1});document.getElementById('ibody').innerHTML=ieRowsHTML()}ieSum()}}
-const DEF_ST=[['الحفر والأساسات',.2],['الهيكل الخرساني',.3],['البناء بالبلوك',.15],['التمديدات الكهربائية والصحية',.15],['التشطيبات والتسليم',.2]];
+const DEF_ST=[['الحفر والقواعد والدفان',.15,'s1'],['بلك كرسي الميدة',.1,'s2'],['الميدة',.15,'s3'],['أعمدة وسقف الدور الأرضي',.25],['مباني البلك',.15],['بيت الدرج والستارة',.1],['السور وتسليم الموقع',.1]];
 function fStage(p,s){const n=!s,mg=M();const fl=[{k:'name',l:'اسم المرحلة',req:1,w:1},{k:'start',l:'بداية مقررة',t:'date'},{k:'end',l:'نهاية مقررة',t:'date'},{k:'status',l:'الحالة',t:'select',o:Object.entries(STAT)},{k:'progress',l:'نسبة الإنجاز %',t:'number'}];
   if(mg)fl.splice(3,0,{k:'budget',l:'التكلفة التقديرية للمرحلة',t:'number'});
   openForm(n?'مرحلة جديدة':'تعديل المرحلة',fl,s||{status:'todo',progress:0},async o=>{const pr=o.status==='done'?100:Math.max(0,Math.min(100,Math.round(o.progress)));
@@ -570,7 +602,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
    async mdel(){if(!MF.armed){MF.armed=true;el.textContent='اضغط مرة أخرى لتأكيد الحذف';return}try{await MF.onDel();closeM();render()}catch(x){}},
    addrow(){const s=curStage();const arr=s.items[el.dataset.k]=s.items[el.dataset.k]||[];if(!arr.length)arr.push({id:uuid(),sort:0});arr.push({id:uuid(),sort:arr.length});render()},
    async rmrow(){const s=curStage(),arr=s.items[el.dataset.k],r=arr[+el.dataset.r];arr.splice(+el.dataset.r,1);clearTimeout(pend[r.id]);await q(sb.from('stage_items').delete().eq('id',r.id)).catch(()=>{});render()},
-   async usetpl(){const s=curStage();await q(sb.from('stages').update({tpl:'s1'}).eq('id',s.id));s.tpl='s1';render()},
+   async usetpl(){const s=curStage();openForm('قائمة أعمال «'+s.name+'»',[{k:'tpl',l:'اختر القائمة',t:'select',o:Object.entries(TPLS).map(([k,T])=>[k,T.title]),w:1}],{tpl:'s1'},async o=>{await q(sb.from('stages').update({tpl:o.tpl}).eq('id',s.id));s.tpl=o.tpl})},
    viewph(){viewAtt(p,p.atts.find(x=>x.id===sid))},openatt(){viewAtt(p,p.atts.find(x=>x.id===sid))},
    togph(){rep.photos.has(sid)?rep.photos.delete(sid):rep.photos.add(sid);const y=scrollY;render();scrollTo(0,y)},
    async delatt(){const at=p.atts.find(x=>x.id===sid);confirmBox('حذف الملف؟','<p>سيُحذف نهائياً.</p>','احذف',async()=>{await sb.storage.from('files').remove([at.path]);await q(sb.from('attachments').delete().eq('id',at.id));p.atts=p.atts.filter(x=>x!==at);closeLB()})},
@@ -589,8 +621,8 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
    delquote(){confirmBox('حذف عرض السعر '+QE.number+'؟','<p>سيُحذف نهائياً.</p>','احذف',async()=>{await q(sb.from('quotes').delete().eq('id',QE.id));D.quotes=D.quotes.filter(x=>x.id!==QE.id);QE=null;view='quotes'})},
    q2proj(){const x=D.quotes.find(y=>y.id===sid);fProj(null,{name:x.client_name,phone:x.client_phone||'',location:x.location||'',contract:Math.round(qTot(x).t),start:today(),notes:'من عرض السعر '+x.number},async pid2=>{await q(sb.from('quotes').update({project_id:pid2,status:'accepted'}).eq('id',x.id));x.project_id=pid2})},
    async ipstart(){const s=curStage();await setProg(P(pid),s,el.dataset.k,{status:'doing',started_on:(s.prog[el.dataset.k]||{}).started_on||today(),finished_on:null});render()},
-   async ipdone(){const p=P(pid),s=curStage();const r=s.prog[el.dataset.k]||{};await setProg(p,s,el.dataset.k,{status:'done',started_on:r.started_on||today(),finished_on:today()});const w=workPos(p);render();
-     if(w.nx&&w.s===s){toast('تم ✓ — العمل التالي: '+w.nx.n);setTimeout(()=>document.getElementById('card-'+w.nx.k)?.scrollIntoView({behavior:'smooth',block:'center'}),150)}else if(w.nx){toast('اكتملت أعمال هذه المرحلة ✓ — التالي: '+w.nx.n+' في «'+w.s.name+'»')}else toast('تم ✓')},
+   async ipdone(){const p=P(pid),s=curStage();const r=s.prog[el.dataset.k]||{};await setProg(p,s,el.dataset.k,{status:'done',started_on:r.started_on||today(),finished_on:today()});const w=stagePos(p,s);render();
+     if(w.nx){toast('تم ✓ — العمل التالي: '+[w.nx,...(w.alt||[])].map(i=>i.n).join(' أو '));setTimeout(()=>document.getElementById('card-'+w.nx.k)?.scrollIntoView({behavior:'smooth',block:'center'}),150)}else if(w.allDone){toast('اكتملت جميع أعمال «'+s.name+'» ✓ — اضغط «إنهاء المرحلة» في الأعلى');scrollTo({top:0,behavior:'smooth'})}else toast('تم ✓')},
    gonext(){view='stage';pid=el.dataset.id;stId=sid;render();setTimeout(()=>document.getElementById('card-'+el.dataset.k)?.scrollIntoView({behavior:'smooth',block:'center'}),100)},
    async ipundo(){const s=curStage();const r=s.prog[el.dataset.k]||{};await setProg(P(pid),s,el.dataset.k,r.status==='done'?{status:'doing',finished_on:null}:{status:'todo',started_on:null,finished_on:null});render()},editinst(){fInst(p)},ieven(){ieEven()},mypw(){openForm('تغيير كلمة المرور',[{k:'p1',l:'كلمة المرور الجديدة (6 أحرف على الأقل)',t:'password',req:1,ltr:1},{k:'p2',l:'أعد كتابتها',t:'password',req:1,ltr:1}],{},async o=>{if(o.p1.length<6){toast('كلمة المرور قصيرة',1);throw 0}if(o.p1!==o.p2){toast('كلمتا المرور غير متطابقتين',1);throw 0}const{error}=await sb.auth.updateUser({password:o.p1});if(error){toast(error.message,1);throw error}toast('تم تغيير كلمة المرور')})},async reload(){el.disabled=true;await load();render();toast('تم التحديث')},
    async logout(){await sb.auth.signOut();sessionStorage.removeItem('binaa-ui');me=null;D=null;loginView()}};
