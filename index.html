@@ -96,6 +96,8 @@ th{font-size:13px;color:var(--mut);font-weight:600;background:var(--card);white-
 .rp .bar{background:#e3e0db}.rp .bar i{background:#24402f}.rp .bar.ok i{background:#22756f}
 .rp .due{border:2px solid #c9a45c;background:#f8f1e0;border-radius:12px;padding:12px 18px;margin-top:14px}
 .rp .pg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rp .pg figure{margin:0}.rp .pg img{width:100%;height:270px;object-fit:cover;border-radius:8px;display:block}.rp .pg figcaption{font-size:13px;color:#5e6873;margin-top:4px}
+.rp.qp{height:auto;display:flex;flex-direction:column}.qp .qh{display:flex;justify-content:space-between;align-items:center;padding:22px 40px 10px;border-bottom:3px solid #c9a45c;background:#fff}.qp .qh img{height:84px;width:auto;border-radius:8px}.qp .qt{background:linear-gradient(135deg,#e3cd97,#c9a45c);color:#1b261e;font:700 30px 'Readex Pro';padding:8px 46px;border-radius:6px}.qp .rb{flex:1;padding:18px 40px}.qp p{margin:6px 0}.qp table td,.qp table th{text-align:center}.qp .tot td{font-weight:700;background:#f8f1e0}.qp .grand td{font-weight:700;background:#1b261e;color:#e3cd97;font-size:16px}.qp ul{margin:6px 0;padding-inline-start:22px}.qp li{margin:2px 0}.qp .qmeta{display:flex;justify-content:space-between;color:#5d6860;font-size:14px;margin-bottom:8px}.qp .sig{display:flex;justify-content:flex-end;margin-top:18px}.qp .sig div{text-align:center;min-width:220px}.qp .sig i{display:block;border-bottom:1px solid #5d6860;height:44px;margin-top:4px}.qp .qf{background:#1b261e;color:#e3cd97;padding:12px 40px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;border-top:4px solid #c9a45c}
+.qe table input,.qe table select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);font-size:15px;width:100%}
 .rp .rf{position:absolute;bottom:0;inset-inline:0;padding:10px 40px;font-size:12px;color:#5e6873;border-top:1px solid #e3e0db;display:flex;justify-content:space-between}
 </style></head><body>
 <div id="root"><div class="login"><img src="logo.png" alt="فلوبر FLOBER"><div class="box"><h2>جارٍ التحميل…</h2></div></div></div>
@@ -187,7 +189,7 @@ async function afterLogin(){const{data:{user}}=await sb.auth.getUser();if(!user)
   const{data:prof,error}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error||!prof){toast('تعذّر قراءة الحساب',1);return loginView()}
   me=prof;if(me.role==='pending'){root.innerHTML=`<div class="login"><div class="box"><h2>حسابك بانتظار التفعيل</h2><p>اطلب من المدير تفعيل حسابك.</p><button class="btn" data-act="logout">خروج</button></div></div>`;return}
   try{const u=JSON.parse(sessionStorage.getItem('binaa-ui')||'null');if(u){view=u.view;pid=u.pid;stId=u.stId}}catch(e){}
-  if(!M()&&['dash','finance','users'].includes(view))view='projects';
+  if(!M()&&['dash','finance','users','quotes','quote'].includes(view))view='projects';
   await load();render()}
 async function loginView(){let first=false;try{const{data}=await sb.rpc('has_manager');first=data===false}catch(e){}
   root.innerHTML=`<div class="login"><img src="logo.png" alt="فلوبر FLOBER"><form class="box" id="lf"><h2>${first?'إعداد حساب المدير لأول مرة':'تسجيل الدخول'}</h2>${first?'<p class="note">هذا أول دخول للنظام. أنشئ حساب المدير، ثم أضف المشرفين من داخل النظام.</p>':''}<div class="f">${first?'<label class="w">الاسم<input name="full_name" required autocomplete="name"></label>':''}<label class="w">اسم المستخدم<input name="username" required autocomplete="username" dir="ltr" autocapitalize="none" placeholder="مثال: ahmed أو 0551234567"></label><label class="w">كلمة المرور<input name="password" type="password" required autocomplete="${first?'new-password':'current-password'}" dir="ltr" minlength="6"></label></div><button class="btn p" style="width:100%">${first?'إنشاء حساب المدير والدخول':'دخول'}</button><p class="note" id="lerr" style="color:var(--bad)"></p></form></div>`;
@@ -200,12 +202,12 @@ async function fn(body,anon){const{data:{session}}=await sb.auth.getSession();co
 /* ---------- load ---------- */
 async function load(){const T=t=>sb.from(t).select('*');
   const R={settings:sb.from('settings').select('*').eq('id',1).maybeSingle(),projects:T('projects').order('created_at'),stages:T('stages').order('idx'),items:T('stage_items').order('sort'),expenses:T('expenses').order('date',{ascending:false}),appts:T('appointments'),updates:T('updates').order('created_at',{ascending:false}),atts:T('attachments').order('created_at',{ascending:false}),profiles:T('profiles'),assigns:T('project_supervisors'),prog:T('item_progress')};
-  if(M()){R.pfin=T('project_fin');R.sfin=T('stage_fin');R.payments=T('payments').order('date',{ascending:false});R.inst=T('installments').order('idx')}
+  if(M()){R.pfin=T('project_fin');R.sfin=T('stage_fin');R.payments=T('payments').order('date',{ascending:false});R.inst=T('installments').order('idx');R.quotes=T('quotes').order('created_at',{ascending:false})}
   const ks=Object.keys(R),res=await Promise.all(ks.map(k=>R[k])),X={};ks.forEach((k,i)=>{if(res[i].error){toast('تعذّر التحميل: '+res[i].error.message,1);X[k]=[]}else X[k]=res[i].data||[]});
   const by=(arr,k)=>{const o={};(arr||[]).forEach(x=>(o[x[k]]=o[x[k]]||[]).push(x));return o};
   const pf=Object.fromEntries((X.pfin||[]).map(x=>[x.project_id,x])),sf=Object.fromEntries((X.sfin||[]).map(x=>[x.stage_id,x]));
   const st=by(X.stages,'project_id'),it=by(X.items,'stage_id'),ex=by(X.expenses,'project_id'),ap=by(X.appts,'project_id'),up=by(X.updates,'project_id'),at=by(X.atts,'project_id'),pay=by(X.payments,'project_id'),as=by(X.assigns,'project_id'),ins=by(X.inst,'project_id'),pg=by(X.prog,'stage_id'),pgp=by(X.prog,'project_id');
-  D={settings:X.settings||{company:'فلوبر',currency:'ر.س',address:'جازان – محافظة بيش',phone:'0505689267'},profiles:X.profiles,assigns:X.assigns,
+  D={quotes:X.quotes||[],settings:X.settings||{company:'فلوبر',currency:'ر.س',address:'جازان – محافظة بيش',phone:'0505689267'},profiles:X.profiles,assigns:X.assigns,
     projects:X.projects.map(p=>({...p,contract:+(pf[p.id]?.contract||0),sups:(as[p.id]||[]).map(a=>a.user_id),
       stages:(st[p.id]||[]).map(s=>{const items={};(it[s.id]||[]).forEach(r=>(items[r.key]=items[r.key]||[]).push({id:r.id,sort:r.sort,...r.data}));return{...s,prog:Object.fromEntries((pg[s.id]||[]).map(r=>[r.key,r])),due:+(sf[s.id]?.due||0),budget:+(sf[s.id]?.budget||0),items}}),
       progs:pgp[p.id]||[],inst:ins[p.id]||[],payments:pay[p.id]||[],expenses:ex[p.id]||[],appts:ap[p.id]||[],updates:up[p.id]||[],atts:at[p.id]||[]}))};
@@ -245,9 +247,9 @@ function alertHTML(list){if(!list.length)return'<div class="empty">لا توجد
   return list.map(a=>{const w=a.g?wa(a.p,msg(a.p,a.g)):'';return`<div class="alert ${a.cls}"><span class="ic">${a.ic}</span><div><b>${esc(a.title)}</b> · <a href="#" data-act="open" data-id="${a.p.id}">${esc(a.p.name)}</a><div class="mut" style="font-size:14px">${a.d}</div></div><div class="acts">${a.g?`<button class="btn s" data-act="copymsg" data-id="${a.p.id}">نسخ رسالة التذكير</button>${w?`<a class="btn s" href="${esc(w)}" target="_blank" rel="noopener">واتساب</a>`:''}<button class="btn s p" data-act="addpay" data-id="${a.p.id}">تسجيل دفعة</button>`:''}</div></div>`}).join('')}
 /* ---------- render ---------- */
 function render(){
-  const tabs=M()?[['dash','لوحة المتابعة'],['projects','العملاء والمشاريع'],['schedule','جدول المواعيد'],['finance','الحركات المالية'],['users','المشرفون']]:[['projects','مشاريعي'],['schedule','جدول المواعيد']];
-  const tv=['project','stage','report'].includes(view)?'projects':view;
-  const body=view==='dash'?dash():view==='projects'?projects():view==='project'?project(P(pid)):view==='stage'?stageView(P(pid)):view==='report'?reportView(P(pid)):view==='schedule'?schedule():view==='finance'?finance():users();
+  const tabs=M()?[['dash','لوحة المتابعة'],['projects','العملاء والمشاريع'],['schedule','جدول المواعيد'],['finance','الحركات المالية'],['quotes','عروض الأسعار'],['users','المشرفون']]:[['projects','مشاريعي'],['schedule','جدول المواعيد']];
+  const tv=['project','stage','report'].includes(view)?'projects':view==='quote'?'quotes':view;
+  const body=view==='dash'?dash():view==='projects'?projects():view==='project'?project(P(pid)):view==='stage'?stageView(P(pid)):view==='report'?reportView(P(pid)):view==='schedule'?schedule():view==='finance'?finance():view==='quotes'?quotesList():view==='quote'?quoteView():users();
   root.innerHTML=`<header class="top"><div class="row"><div class="brand"><img src="logo.png" alt="FLOBER"><div><h1>${esc(D.settings.company)}</h1><div class="sub">${esc(me.full_name||me.username)} · ${M()?'المدير':'مشرف'} · ${fmtD(today(),{weekday:'long',day:'numeric',month:'long'})}</div></div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="save" id="sv">${esc(saveMsg)}</span><button class="btn s" data-act="reload">تحديث</button>${M()?'<button class="btn s" data-act="settings">الإعدادات</button><button class="btn s y" data-act="newproj">+ عميل جديد</button>':''}<button class="btn s" data-act="mypw">كلمة المرور</button><button class="btn s" data-act="logout">خروج</button></div></div><nav class="tabs">${tabs.map(([k,l])=>`<button class="${tv===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</nav></header><main>${body}</main>`;
   try{sessionStorage.setItem('binaa-ui',JSON.stringify({view,pid,stId}))}catch(e){}
   hydrateImgs()}
@@ -346,6 +348,56 @@ function users(){const L=D.profiles.slice().sort((a,b)=>a.role<b.role?-1:1);cons
   return`<div class="head"><h2>المشرفون والحسابات</h2><button class="btn p" data-act="adduser">+ إضافة مشرف</button></div><p class="note">كل مشرف يدخل باسم المستخدم وكلمة المرور التي تحددها له. يرى المشاريع المسندة إليه فقط، ويُدخل البنود والصور والفواتير والمواعيد، ولا يرى قيمة العقد ولا دفعات العميل ولا الأرباح.</p>
   <div class="tw"><table><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الصلاحية</th><th>المشاريع المسندة</th><th></th></tr></thead><tbody>${L.map(u=>`<tr><td><b>${esc(u.full_name||'—')}</b></td><td dir="ltr" style="text-align:end">${esc(u.username||'')}</td><td><span class="tag">${R[u.role]||u.role}</span></td><td>${u.role==='manager'?'كل المشاريع':esc(D.projects.filter(p=>p.sups.includes(u.id)).map(p=>p.name).join('، ')||'—')}</td><td style="white-space:nowrap">${u.id!==me.id?`${u.role!=='manager'?`<button class="btn s" data-act="userproj" data-s="${u.id}">المشاريع</button> `:''}<button class="btn s" data-act="resetpw" data-s="${u.id}">كلمة المرور</button> <button class="btn s d" data-act="deluser" data-s="${u.id}">حذف</button>`:'(أنت)'}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">رابط النظام للمشرفين: <span dir="ltr" class="num">${esc(location.origin+location.pathname)}</span> <button class="back" style="min-height:0;padding:0" data-act="copylink">نسخ الرابط</button></p>`}
+/* ---------- عروض الأسعار ---------- */
+const QST={draft:'مسودة',sent:'أُرسل للعميل',accepted:'مقبول',rejected:'مرفوض'};
+const UNITS=['م²','م.ط','م³','مقطوعية','عدد'];
+const Q_INC=['عمل الساتر النظامي ولوحة تعريف المشروع','توفير خزان الماء وملحقاته (المضخة – الماطور – لي الرش)','عامل شهري للرش والتنظيف المستمر','طبقة بوليستر أسفل خرسانة النظافة','عزل القواعد والرقاب والميدات','استخدام الهزاز الميكانيكي تحت إشراف هندسي لمنع تعشيش الخرسانة','فك الشدات الخشبية ومعالجة الخرسانة وفق المواصفات','إمكانية فحص مكعبات الخرسانة لدى المختبر وفق المواصفات','جميع الأعمال تحت إشراف هندسي تابع للمؤسسة'];
+const qSub=Q=>Q.items.reduce((t,i)=>t+(+i.qty||0)*(+i.price||0),0);
+const qTot=Q=>{const s=qSub(Q),v=Q.vat?Math.round(s*0.15*100)/100:0;return{s,v,t:s+v}};
+const n2=x=>(+x||0).toLocaleString('en-US',{maximumFractionDigits:2});
+let QE=null,qDirty=false;
+function newQuote(){const y=today().slice(0,4),c=D.quotes.filter(x=>(x.number||'').startsWith('Q-'+y)).length+1;
+  return{id:uuid(),isNew:true,number:`Q-${y}-${String(c).padStart(3,'0')}`,date:today(),client_name:'',client_phone:'',location:'',contents:'دور أرضي – بيت درج – ستارة – سور',
+    items:[{name:'أعمال الدور الأرضي',unit:'م²',qty:'',price:''},{name:'بيت الدرج',unit:'م²',qty:'',price:''},{name:'مباني الستارة',unit:'م.ط',qty:'',price:''},{name:'مباني السور',unit:'م.ط',qty:'',price:''}],
+    includes:Q_INC.join('\n'),duration:'6 أشهر',validity_days:30,vat:true,notes:'',status:'draft'}}
+function quotesList(){const L=D.quotes;return`<div class="head"><h2>عروض الأسعار</h2><button class="btn y" data-act="newquote">+ عرض سعر جديد</button></div>
+  ${L.length?`<div class="tw"><table><thead><tr><th>الرقم</th><th>التاريخ</th><th>العميل</th><th class="r">الإجمالي</th><th>الحالة</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td class="num">${esc(x.number)}</td><td class="num">${fmtD(x.date)}</td><td><b>${esc(x.client_name)}</b>${x.project_id&&P(x.project_id)?` · <a href="#" data-act="open" data-id="${x.project_id}">المشروع</a>`:''}</td><td class="r">${m(qTot(x).t)}</td><td><select class="inp" style="width:auto;min-height:36px" data-qstatus="${x.id}">${Object.entries(QST).map(([k,l])=>`<option value="${k}" ${x.status===k?'selected':''}>${l}</option>`).join('')}</select></td><td style="white-space:nowrap"><button class="btn s p" data-act="openquote" data-s="${x.id}">فتح</button> ${x.status==='accepted'&&!x.project_id?`<button class="btn s y" data-act="q2proj" data-s="${x.id}">تحويل إلى مشروع</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لا توجد عروض أسعار بعد.</div>'}
+  ${D.settings.tax_number&&D.settings.signer?'':`<p class="note" style="color:var(--bad)">أكمل الرقم الضريبي واسم المفوَّض بالتوقيع من «الإعدادات» ليظهرا في العروض.</p>`}`}
+function quoteView(){if(!QE){view='quotes';return quotesList()}const Q=QE,F=(k,l,t,w)=>`<label class="${w?'w':''}">${l}<input class="inp" data-qf="${k}" type="${t||'text'}" value="${esc(Q[k]??'')}"></label>`;
+  return`<button class="back" data-act="tab" data-v="quotes">→ عروض الأسعار</button><div class="head"><h2>عرض سعر ${esc(Q.number)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-act="savequote">حفظ</button><button class="btn y" data-act="qpdf">PDF وإرسال</button>${Q.isNew?'':'<button class="btn d" data-act="delquote">حذف</button>'}</div></div>
+  <div class="qe"><section style="max-width:900px"><div class="f" style="margin-top:0">${F('client_name','اسم العميل *','text',1)}${F('client_phone','جوال العميل','tel')}${F('location','موقع المشروع')}${F('contents','المخطط يحتوي على','text',1)}${F('date','التاريخ','date')}${F('number','رقم العرض')}</div>
+  <h3>البنود</h3><div class="tw"><table><thead><tr><th>البند</th><th>الوحدة</th><th>الكمية</th><th>سعر الوحدة</th><th class="r">الإجمالي</th><th></th></tr></thead><tbody>${Q.items.map((i,k)=>`<tr><td><input data-qi="${k}" data-qk="name" value="${esc(i.name)}" style="min-width:140px"></td><td><input data-qi="${k}" data-qk="unit" list="qunits" value="${esc(i.unit)}" style="min-width:70px"></td><td><input data-qi="${k}" data-qk="qty" type="number" inputmode="decimal" step="any" min="0" value="${esc(i.qty)}" style="min-width:80px"></td><td><input data-qi="${k}" data-qk="price" type="number" inputmode="decimal" step="any" min="0" value="${esc(i.price)}" style="min-width:80px"></td><td class="r num" id="qrt-${k}">${n2((+i.qty||0)*(+i.price||0))}</td><td><button class="btn s d" data-act="qdelrow" data-r="${k}" aria-label="حذف البند">×</button></td></tr>`).join('')}</tbody></table></div><datalist id="qunits">${UNITS.map(u=>`<option value="${u}"></option>`).join('')}</datalist>
+  <button class="back" data-act="qaddrow">+ إضافة بند</button>
+  <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" data-qf="vat" ${Q.vat?'checked':''} style="width:22px;height:22px"> إضافة ضريبة القيمة المضافة 15%</label>
+  <div class="kpis"><div class="kpi"><b id="qs">${m(qTot(Q).s)}</b><span>المجموع</span></div><div class="kpi"><b id="qv">${m(qTot(Q).v)}</b><span>الضريبة 15%</span></div><div class="kpi hot"><b id="qt">${m(qTot(Q).t)}</b><span>الإجمالي</span></div></div>
+  <div class="f"><label class="w">العرض يشمل (كل سطر بند)<textarea class="inp" rows="9" data-qf="includes">${esc(Q.includes||'')}</textarea></label>${F('duration','مدة التنفيذ المتوقعة')}${F('validity_days','صلاحية العرض (يوم)','number')}<label class="w">ملاحظات إضافية<textarea class="inp" rows="2" data-qf="notes">${esc(Q.notes||'')}</textarea></label></div></section>
+  <section><h3>معاينة</h3><div class="rp-wrap" id="qpw">${quotePage(Q)}</div></section></div>`}
+function quotePage(Q){const S=D.settings,T=qTot(Q),inc=(Q.includes||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  return`<div class="rp qp"><div class="qh"><div class="qt">عرض سعر</div><img src="logo.png" alt=""></div><div class="rb">
+  <div class="qmeta"><span>رقم العرض: <b class="num">${esc(Q.number)}</b></span><span>التاريخ: ${fmtD(Q.date,{day:'numeric',month:'long',year:'numeric'})}</span></div>
+  <p style="display:flex;justify-content:space-between"><b>المكرم / ${esc(Q.client_name||'................')}</b><b>حفظه الله</b></p>
+  <p style="display:flex;justify-content:space-between"><b>السلام عليكم ورحمة الله وبركاته</b><b>وبعد</b></p>
+  <p>يسعد ${esc(S.company)} التعامل معكم، ويسرّها أن تتقدم لكم بعرض سعر لتنفيذ مشروعكم${Q.location?' في '+esc(Q.location):''}، وذلك بعد الاطلاع على المخططات الإنشائية والمعمارية التي تحتوي على: (${esc(Q.contents||'')}).</p>
+  <p>ونضع بين أيديكم سعر التنفيذ شاملاً المواد، وفق ملخص المساحات والمقاسات المرفقة بالمخططات:</p>
+  <table><thead><tr><th>البند</th><th>الوحدة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>${Q.items.filter(i=>i.name||+i.qty).map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.unit)}</td><td class="num">${n2(i.qty)}</td><td class="num">${n2(i.price)}</td><td class="num">${n2((+i.qty||0)*(+i.price||0))}</td></tr>`).join('')}
+  ${Q.vat?`<tr class="tot"><td colspan="4">المجموع قبل الضريبة</td><td class="num">${n2(T.s)}</td></tr><tr class="tot"><td colspan="4">ضريبة القيمة المضافة 15%</td><td class="num">${n2(T.v)}</td></tr>`:''}<tr class="grand"><td colspan="4">${Q.vat?'الإجمالي شامل الضريبة':'المجموع'} (${esc(S.currency)})</td><td class="num">${n2(T.t)}</td></tr></tbody></table>
+  ${inc.length?`<h2>العرض يشمل الآتي</h2><ul>${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${Q.duration?`<p><b>مدة التنفيذ المتوقعة:</b> ${esc(Q.duration)}</p>`:''}${Q.validity_days?`<p><b>صلاحية العرض:</b> ${esc(Q.validity_days)} يوماً من تاريخه.</p>`:''}${Q.notes?`<p>${esc(Q.notes)}</p>`:''}
+  <p style="margin-top:14px">شاكرين لكم ومقدّرين ثقتكم بالمؤسسة.</p>
+  <div class="sig"><div><b>إدارة المؤسسة</b><div>${esc(S.signer||'')}</div><i></i><small style="color:#5d6860">التوقيع والختم</small></div></div></div>
+  <div class="qf">${S.address?`<span>${esc(S.address)}</span>`:''}${S.phone?`<span>جوال: <span class="num">${esc(S.phone)}</span></span>`:''}${S.email?`<span dir="ltr">${esc(S.email)}</span>`:''}${S.tax_number?`<span>الرقم الضريبي: <span class="num">${esc(S.tax_number)}</span></span>`:''}</div></div>`}
+function qRefresh(){const T=qTot(QE);QE.items.forEach((i,k)=>{const e=document.getElementById('qrt-'+k);if(e)e.textContent=n2((+i.qty||0)*(+i.price||0))});[['qs',T.s],['qv',T.v],['qt',T.t]].forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.innerHTML=m(v)});const w=document.getElementById('qpw');if(w)w.innerHTML=quotePage(QE)}
+async function saveQuote(){const Q=QE;if(!Q.client_name.trim()){toast('اكتب اسم العميل',1);return false}const{isNew,...row}=Q;row.items=row.items.filter(i=>i.name||+i.qty);row.validity_days=+row.validity_days||null;
+  await q(sb.from('quotes').upsert(row),'تم حفظ العرض');const i=D.quotes.findIndex(x=>x.id===row.id);if(i>=0)D.quotes[i]=row;else D.quotes.unshift(row);QE={...row,items:row.items.length?row.items:[{name:'',unit:'م²',qty:'',price:''}]};qDirty=false;return true}
+async function pdfShare(els,name,text,phone,btn,label){btn.disabled=true;btn.textContent='جارٍ التجهيز…';
+  try{await Promise.all([loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js')]);await document.fonts.ready;
+    const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});let first=true;
+    for(const el of els){const cv=await window.html2canvas(el,{scale:2,useCORS:true,backgroundColor:'#ffffff'});const ph=Math.round(cv.width*297/210);
+      for(let y=0;y<cv.height-4;y+=ph){const c=document.createElement('canvas');c.width=cv.width;c.height=Math.min(ph,cv.height-y);c.getContext('2d').drawImage(cv,0,y,cv.width,c.height,0,0,cv.width,c.height);if(!first)pdf.addPage();first=false;pdf.addImage(c.toDataURL('image/jpeg',.88),'JPEG',0,0,210,c.height*210/cv.width)}}
+    name=name.replace(/[\\/:*?"<>|]/g,'-');const blob=pdf.output('blob'),file=new File([blob],name,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name,text})}catch(e){if(e.name!=='AbortError')throw e}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل الملف. أرسله للعميل بالواتساب كملف مرفق.')}}
+  catch(e){toast(e.message||'تعذّر إنشاء الملف',1)}finally{btn.disabled=false;btn.textContent=label}}
 /* ---------- report ---------- */
 function reportView(p){if(!p){view='projects';return projects()}const photos=p.atts.filter(a=>a.kind==='photo');const g=M()?gate(p):null;
   if(!rep.init||rep.pid!==p.id){rep={pid:p.id,init:true,due:false,photos:new Set(photos.slice(0,6).map(a=>a.id)),notes:new Set(p.updates.slice(0,3).map(u=>u.id)),days:14}}
@@ -410,19 +462,19 @@ function openForm(title,fields,init,onSave,onDel,extra,submitLabel){MF={fields,o
     const b=e.target.querySelector('[type=submit]');if(b)b.disabled=true;try{await MF.onSave(o);closeM();render()}catch(x){if(b)b.disabled=false}}}
 function closeM(){document.getElementById('modal').classList.remove('on')}
 const stOpts=p=>[['','— بدون —'],...p.stages.map(s=>[s.id,s.name])];
-function fProj(p){const n=!p;
+function fProj(p,init,onCreated){const n=!p;
   if(n)IE={contract:0,opts:[['','— بدون —'],...DEF_ST.map((s,k)=>['s'+k,s[0]])],rows:DEF_ST.map((s,k)=>({name:'الدفعة '+(k+1),amount:'',stage:'s'+k,date:''}))};
-  openForm(n?'عميل ومشروع جديد':'تعديل بيانات العميل',[{k:'code',l:'رقم المشروع'},{k:'name',l:'اسم العميل / المشروع',req:1},{k:'phone',l:'جوال العميل',t:'tel'},{k:'location',l:'الموقع'},{k:'type',l:'نوع المشروع'},{k:'contract',l:'قيمة العقد الإجمالية',t:'number',req:1},{k:'start',l:'تاريخ البداية',t:'date'},{k:'notes',l:'ملاحظات',t:'area',w:1}],p||{start:today()},
+  openForm(n?'عميل ومشروع جديد':'تعديل بيانات العميل',[{k:'code',l:'رقم المشروع'},{k:'name',l:'اسم العميل / المشروع',req:1},{k:'phone',l:'جوال العميل',t:'tel'},{k:'location',l:'الموقع'},{k:'type',l:'نوع المشروع'},{k:'contract',l:'قيمة العقد الإجمالية',t:'number',req:1},{k:'start',l:'تاريخ البداية',t:'date'},{k:'notes',l:'ملاحظات',t:'area',w:1}],p||init||{start:today()},
   async o=>{const row={code:o.code||null,name:o.name,phone:o.phone||null,location:o.location||null,type:o.type||null,start:o.start||null,notes:o.notes||null};
     if(n){const id=uuid();await q(sb.from('projects').insert({id,...row}));await q(sb.from('project_fin').insert({project_id:id,contract:o.contract}));
       const np={id,...row,contract:o.contract,sups:[],stages:[],progs:[],inst:[],payments:[],expenses:[],appts:[],updates:[],atts:[]};D.projects.push(np);const map={};
       if(document.getElementById('tpl')?.checked){const st=DEF_ST.map(([nm],i)=>({id:uuid(),project_id:id,idx:i,name:nm,status:'todo',progress:0}));st.forEach((s,i)=>map['s'+i]=s.id);
         await q(sb.from('stages').insert(st));await q(sb.from('stage_fin').insert(st.map(s=>({stage_id:s.id,due:0,budget:0}))));np.stages=st.map(s=>({...s,start:null,end:null,tpl:null,budget:0,items:{},prog:{}}))}
-      await saveInst(np,IE.rows.map(r=>({...r,stage:map[r.stage]||null})));view='project';pid=id}
+      await saveInst(np,IE.rows.map(r=>({...r,stage:map[r.stage]||null})));view='project';pid=id;if(onCreated)await onCreated(id)}
     else{await q(sb.from('projects').update(row).eq('id',p.id));await q(sb.from('project_fin').upsert({project_id:p.id,contract:o.contract}));Object.assign(p,row,{contract:o.contract})}},
   n?null:async()=>{await q(sb.from('projects').delete().eq('id',p.id));D.projects=D.projects.filter(x=>x!==p);view='projects'},
   n?`<label class="note" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="tpl" checked style="width:20px;height:20px"> أنشئ المراحل الافتراضية: ${DEF_ST.map(s=>s[0]).join('، ')}</label>`+ieHTML():'');
-  if(n){document.getElementById('mbox').style.width='min(900px,100%)';ieSum()}}
+  if(n){document.getElementById('mbox').style.width='min(900px,100%)';if(init&&init.contract){IE.rows.forEach((r,i)=>{r.amount=Math.round(init.contract*DEF_ST[i][1]);r.auto=1});document.getElementById('ibody').innerHTML=ieRowsHTML()}ieSum()}}
 const DEF_ST=[['الحفر والأساسات',.2],['الهيكل الخرساني',.3],['البناء بالبلوك',.15],['التمديدات الكهربائية والصحية',.15],['التشطيبات والتسليم',.2]];
 function fStage(p,s){const n=!s,mg=M();const fl=[{k:'name',l:'اسم المرحلة',req:1,w:1},{k:'start',l:'بداية مقررة',t:'date'},{k:'end',l:'نهاية مقررة',t:'date'},{k:'status',l:'الحالة',t:'select',o:Object.entries(STAT)},{k:'progress',l:'نسبة الإنجاز %',t:'number'}];
   if(mg)fl.splice(3,0,{k:'budget',l:'التكلفة التقديرية للمرحلة',t:'number'});
@@ -474,7 +526,7 @@ function fAddUser(){openForm('إضافة مشرف',[{k:'full_name',l:'الاسم
     if(o.projects.length)await q(sb.from('project_supervisors').insert(o.projects.map(project_id=>({project_id,user_id:r.id}))));await load();
     const link=location.origin+location.pathname;const t=`أهلاً ${o.full_name}، هذا رابط نظام متابعة المشاريع:\n${link}\nاسم المستخدم: ${o.username.toLowerCase()}\nكلمة المرور: ${o.password}`;
     setTimeout(()=>openForm('تمت إضافة المشرف',[],{},null,null,`<p>أرسل له بيانات الدخول:</p><textarea class="inp" rows="5" readonly id="cred">${esc(t)}</textarea><div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="btn p" type="button" data-act="copycred">نسخ</button></div>`),50)},null,'','إضافة')}
-function fSettings(){openForm('الإعدادات',[{k:'company',l:'اسم المؤسسة',req:1,w:1},{k:'address',l:'العنوان'},{k:'phone',l:'رقم التواصل',t:'tel'},{k:'currency',l:'العملة'}],D.settings,async o=>{await q(sb.from('settings').update({company:o.company,address:o.address||null,phone:o.phone||null,currency:o.currency||'ر.س'}).eq('id',1));Object.assign(D.settings,o)})}
+function fSettings(){openForm('الإعدادات',[{k:'company',l:'اسم المؤسسة',req:1,w:1},{k:'address',l:'العنوان'},{k:'phone',l:'رقم التواصل',t:'tel'},{k:'email',l:'البريد الإلكتروني',ltr:1},{k:'tax_number',l:'الرقم الضريبي',ltr:1},{k:'signer',l:'اسم المفوَّض بالتوقيع (لعروض الأسعار)'},{k:'currency',l:'العملة'}],D.settings,async o=>{await q(sb.from('settings').update({company:o.company,address:o.address||null,phone:o.phone||null,email:o.email||null,tax_number:o.tax_number||null,signer:o.signer||null,currency:o.currency||'ر.س'}).eq('id',1));Object.assign(D.settings,o)})}
 function confirmBox(title,html,label,fnc){openForm(title,[],{},fnc,null,html,label)}
 async function copy(t,btn){try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(()=>btn.textContent=o,1600)}}catch(e){toast('تعذّر النسخ',1)}}
 /* ---------- events ---------- */
@@ -501,6 +553,14 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
    togph(){rep.photos.has(sid)?rep.photos.delete(sid):rep.photos.add(sid);const y=scrollY;render();scrollTo(0,y)},
    async delatt(){const at=p.atts.find(x=>x.id===sid);confirmBox('حذف الملف؟','<p>سيُحذف نهائياً.</p>','احذف',async()=>{await sb.storage.from('files').remove([at.path]);await q(sb.from('attachments').delete().eq('id',at.id));p.atts=p.atts.filter(x=>x!==at);closeLB()})},
    mkpdf(){makePDF(el)},
+   newquote(){QE=newQuote();qDirty=false;view='quote';render();scrollTo(0,0)},
+   openquote(){const x=D.quotes.find(y=>y.id===sid);QE=JSON.parse(JSON.stringify(x));qDirty=false;view='quote';render();scrollTo(0,0)},
+   qaddrow(){QE.items.push({name:'',unit:'م²',qty:'',price:''});qDirty=true;const y=scrollY;render();scrollTo(0,y)},
+   qdelrow(){QE.items.splice(+el.dataset.r,1);qDirty=true;const y=scrollY;render();scrollTo(0,y)},
+   async savequote(){if(await saveQuote().catch(()=>false))render()},
+   async qpdf(){if(qDirty||QE.isNew){if(!await saveQuote().catch(()=>false))return}const S=D.settings;pdfShare([document.querySelector('#qpw .qp')],`عرض سعر ${QE.client_name} ${QE.number}.pdf`,`السلام عليكم ${QE.client_name}، مرفق عرض السعر رقم ${QE.number} من ${S.company}.${S.phone?' للتواصل: '+S.phone:''}`,QE.client_phone,el,'PDF وإرسال')},
+   delquote(){confirmBox('حذف عرض السعر '+QE.number+'؟','<p>سيُحذف نهائياً.</p>','احذف',async()=>{await q(sb.from('quotes').delete().eq('id',QE.id));D.quotes=D.quotes.filter(x=>x.id!==QE.id);QE=null;view='quotes'})},
+   q2proj(){const x=D.quotes.find(y=>y.id===sid);fProj(null,{name:x.client_name,phone:x.client_phone||'',location:x.location||'',contract:Math.round(qTot(x).t),start:today(),notes:'من عرض السعر '+x.number},async pid2=>{await q(sb.from('quotes').update({project_id:pid2,status:'accepted'}).eq('id',x.id));x.project_id=pid2})},
    async ipstart(){const s=curStage();await setProg(P(pid),s,el.dataset.k,{status:'doing',started_on:(s.prog[el.dataset.k]||{}).started_on||today(),finished_on:null});render()},
    async ipdone(){const s=curStage();const r=s.prog[el.dataset.k]||{};await setProg(P(pid),s,el.dataset.k,{status:'done',started_on:r.started_on||today(),finished_on:today()});render()},
    async ipundo(){const s=curStage();const r=s.prog[el.dataset.k]||{};await setProg(P(pid),s,el.dataset.k,r.status==='done'?{status:'doing',finished_on:null}:{status:'todo',started_on:null,finished_on:null});render()},editinst(){fInst(p)},ieven(){ieEven()},mypw(){openForm('تغيير كلمة المرور',[{k:'p1',l:'كلمة المرور الجديدة (6 أحرف على الأقل)',t:'password',req:1,ltr:1},{k:'p2',l:'أعد كتابتها',t:'password',req:1,ltr:1}],{},async o=>{if(o.p1.length<6){toast('كلمة المرور قصيرة',1);throw 0}if(o.p1!==o.p2){toast('كلمتا المرور غير متطابقتين',1);throw 0}const{error}=await sb.auth.updateUser({password:o.p1});if(error){toast(error.message,1);throw error}toast('تم تغيير كلمة المرور')})},async reload(){el.disabled=true;await load();render();toast('تم التحديث')},
@@ -508,12 +568,15 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
   if(go[a])go[a]()});
 function closeLB(){document.getElementById('lb').classList.remove('on')}
 document.addEventListener('change',e=>{const t=e.target;
+  if(QE&&view==='quote'&&t.dataset&&t.dataset.qf==='vat'){QE.vat=t.checked;qDirty=true;qRefresh();return}
+  if(t.dataset&&t.dataset.qstatus){const x=D.quotes.find(y=>y.id===t.dataset.qstatus);const old=x.status;x.status=t.value;q(sb.from('quotes').update({status:t.value}).eq('id',x.id)).then(()=>render()).catch(()=>{x.status=old;render()});return}
   if(t.dataset&&t.dataset.ipnote){const s=curStage();if(s)setProg(P(pid),s,t.dataset.ipnote,{note:t.value.trim()||null}).then(()=>toast('تم حفظ الملاحظة')).catch(()=>{});return}
   if(IE&&t.dataset&&t.dataset.ii){const r=IE.rows[+t.dataset.r];if(r){r[t.dataset.ii]=t.value;if(t.dataset.ii==='amount')delete r.auto}return}
   if(t.dataset.flt){flt[t.dataset.flt]=t.value;render();return}
   if(t.dataset.up){upload(t);return}
   if(t.dataset.rep){const k=t.dataset.rep;if(k==='due')rep.due=t.checked;else if(k==='days')rep.days=+t.value;else if(k==='note')t.checked?rep.notes.add(t.dataset.s):rep.notes.delete(t.dataset.s);const y=scrollY;render();scrollTo(0,y)}});
 document.addEventListener('input',e=>{const t=e.target;
+  if(QE&&view==='quote'&&t.dataset){if(t.dataset.qf&&t.type!=='checkbox'){QE[t.dataset.qf]=t.value;qDirty=true;qRefresh();return}if(t.dataset.qi!=null&&t.dataset.qk){QE.items[+t.dataset.qi][t.dataset.qk]=t.value;qDirty=true;qRefresh();return}}
   if(IE&&t.id==='icount'){ieResize(+t.value);return}
   if(IE&&t.dataset&&t.dataset.ii){const r=IE.rows[+t.dataset.r];if(r){r[t.dataset.ii]=t.value;if(t.dataset.ii==='amount'){delete r.auto;ieSum()}}return}
   if(IE&&t.name==='contract'&&t.closest('#mf')){const c=+t.value||0;if(IE.rows.length===DEF_ST.length&&IE.rows.every(r=>r.auto||r.amount==='')){IE.rows.forEach((r,i)=>{r.amount=c?Math.round(c*DEF_ST[i][1]):'';r.auto=1});const b=document.getElementById('ibody');if(b)b.innerHTML=ieRowsHTML()}ieSum();return}
