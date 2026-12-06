@@ -138,12 +138,13 @@ const concHint=r=>'إجمالي الخرسانة: '+r.reduce((t,x)=>t+(+x.q||0),
 const WQ=(k,n)=>({k,n:'التحقق من جودة '+n,m:'inv',f:[N('clean','نظيف'),N('worn','متهالك'),N('tafash','طفش')]});
 const ENG=k=>({k,n:'ملاحظات المهندس المشرف',m:'ms',f:[SL('result','النتيجة',['لا توجد ملاحظات — استكمال الأعمال','توجد ملاحظات — تُعالَج قبل الاستكمال'])]});
 const CURE=(k,n)=>({k,n,m:'ms',cure:1,f:[1,2,3,4,5].flatMap(d=>[{k:'d'+d+'a',l:'يوم '+d+' صباحاً',t:'c'},{k:'d'+d+'b',l:'يوم '+d+' مساءً',t:'c'}]),hint:r=>{const x=r[0]||{};const n2=Object.keys(x).filter(k=>/^d\d[ab]$/.test(k)&&x[k]).length;return`تم الرش ${n2} من 10 مرات (5 أيام × صباح ومساء)`}});
-const T1={title:'المرحلة الأولى — الحفر والقواعد والدفان',groups:[
+const MS1=(k,n)=>({k,n,m:'ms',f:[]});
+const T1={title:'المرحلة الأولى — الحفر والقواعد وقواعد السور والدفان',groups:[
  ['الحفر وتجهيز التربة',[
   {k:'hafr',n:'الحفر',m:'cost',f:[X('equip','نوع معدة الحفر',EQ),X('dur','المدة (ساعات/أيام)')]},
   {k:'radm',n:'الدفان الناتج عن الحفر',m:'cost',f:[SL('use','ترحيل أو استخدام',['ترحيل','استخدام في الموقع']),N('trips','عدد النقلات')]},
   {k:'dak',n:'دك الأرض قبل البناء',m:'cost',f:[X('equip','نوع آلة الدك',['رصاصة (هزاز يدوي)','كومباكتر صفيحة','مدحلة صغيرة','مدحلة كبيرة'])]},
-  {k:'sabees',n:'دفان صبيص قبل البناء',m:'cost',f:[N('qty','الكمية'),SL('unit','وحدة القياس',LOADS)]}]],
+  {k:'sabees',n:'دفان صبيص قبل البناء',m:'cost',f:[N('qty','الكمية'),SL('unit','وحدة القياس',LOADS)]},MS1('s1_level','تسوية ودك الأرض')]],
  ['الخشب والشدات',[
   {k:'woodtrip',n:'مشوار تنزيل الخشب',m:'cost',f:[NOTE]},
   {k:'plywood',n:'خشب البليود',m:'inv',f:[N('clean','نظيف'),N('worn','متهالك')]},
@@ -157,14 +158,14 @@ const T1={title:'المرحلة الأولى — الحفر والقواعد و�
   {k:'iron',n:'الحديد',m:'cost',rep:1,f:[N('qty','الكمية (طن)'),X('size','المقاس',['8 ملم','10 ملم','12 ملم','14 ملم','16 ملم','18 ملم','20 ملم','25 ملم']),X('brand','العلامة التجارية',['سابك','الراجحي','اتفاق','الوطنية','اليمامة'])],hint:r=>'إجمالي الحديد: '+r.reduce((t,x)=>t+(+x.qty||0),0).toLocaleString('en-US')+' طن'},
   {k:'concrete',n:'الخرسانة',m:'qp',rep:1,f:[SL('type','النوع',['7 كيس','8 كيس','9 كيس','C25','C30','C35']),SL('ice','الثلج',['بدون ثلج','مع ثلج']),N('q','الكمية (م³)'),N('p','سعر المتر'),X('use','الاستخدام',['نظافة','قواعد','ميدات','رقاب أعمدة','أعمدة'])],hint:r=>'إجمالي الخرسانة: '+r.reduce((t,x)=>t+(+x.q||0),0).toLocaleString('en-US')+' م³'},
   {k:'barrels',n:'براميل العزل',m:'qp',rep:1,f:[X('type','النوع',['بيتومين','بيتومين مطاطي','عزل مائي أكريليك','إيبوكسي']),X('size','الحجم',['18 لتر','20 لتر','200 لتر']),N('q','العدد'),N('p','سعر البرميل')]},
-  {k:'rolls',n:'الرولات',m:'qp',rep:1,f:[X('type','النوع',['نايلون','لفائف عزل بيتومينية','بولي إيثيلين']),N('q','عدد الرولات'),N('p','سعر الرول')]}]],
+  {k:'rolls',n:'الرولات',m:'qp',rep:1,f:[X('type','النوع',['نايلون','لفائف عزل بيتومينية','بولي إيثيلين']),N('q','عدد الرولات'),N('p','سعر الرول')]},MS1('s1_ftg_h','صب قواعد ورقاب المنزل'),MS1('s1_ftg_f','صب قواعد ورقاب السور')]],
  ['الفحص والمعالجة',[ENG('eng1'),CURE('cure1','رش القواعد (5 أيام صباحاً ومساءً)')]],
  ['البلك والبطحاء والإسمنت والمستلزمات',[
   {k:'block',n:'البلك',m:'cost',rep:1,f:[X('type','النوع',['مصمت','مفرغ','معزول','حراري']),X('size','المقاس',['10 سم','15 سم','20 سم','25 سم','30 سم']),N('qty','العدد')]},
   {k:'batha',n:'البطحاء',m:'cost',rep:1,f:[X('type','النوع',['بطحاء ناعمة','بطحاء خشنة','بطحاء مغسولة','بطحاء مخلوطة']),SL('measure','القياس',['قلاب صغير','قلاب سقس','تريلا']),N('qty','عدد النقلات')]},
   {k:'cement',n:'الإسمنت',m:'cost',f:[X('type','النوع',['عادي','مقاوم للأملاح']),N('qty','عدد الأكياس')]},
   {k:'nails',n:'المسامير',m:'qp',f:[N('q','عدد الكراتين'),N('p','سعر الكرتون')]},
-  {k:'wire',n:'سلك الربط',m:'qp',f:[N('q','عدد الربطات'),N('p','سعر الربطة')]}]],
+  {k:'wire',n:'سلك الربط',m:'qp',f:[N('q','عدد الربطات'),N('p','سعر الربطة')]},MS1('s1_fblock','بناء بلك السور'),MS1('s1_fbeam','صب ميدة السور'),MS1('s1_backfill','دفان الحفرية')]],
  ['العمالة والمشاوير والمتفرقات',[
   {k:'labor',n:'اليد العاملة اليومية',m:'qp',rep:1,f:[NOTE,N('q','عدد اليوميات'),N('p','أجرة اليومية')]},
   {k:'craftsman',n:'الصنايعي',m:'cost',rep:1,f:[X('note','الصنعة / الاسم')]},
@@ -581,7 +582,7 @@ const METHODS={a:{l:'الأعمدة ← السقف ← البلك'},b:{l:'الأ
 const FLOORS=[['','دور أرضي فقط',[]],['1','أرضي + دور أول',['الدور الأول']],['1a','أرضي + دور أول + ملحق علوي',['الدور الأول','الملحق العلوي']],['a','أرضي + ملحق علوي',['الملحق العلوي']],['12','أرضي + دور أول + دور ثاني',['الدور الأول','الدور الثاني']],['12a','أرضي + دور أول + دور ثاني + ملحق',['الدور الأول','الدور الثاني','الملحق العلوي']]];
 function floorStages(name,meth,w){const col=['أعمدة '+name,w[0],'s4'],roof=['سقف '+name,w[1],'s6'],blk=['بناء بلك '+name,w[2],'s5'];return meth==='b'?[col,blk,roof]:[col,roof,blk]}
 function buildStages(meth,fk){const extra=(FLOORS.find(f=>f[0]===fk)||FLOORS[0])[2];
-  const L=[['الحفر والقواعد والدفان',15,'s1'],['بلك كرسي الميدة',10,'s2'],['الميدة',15,'s3'],...floorStages('الدور الأرضي',meth,[10,20,10]),...extra.flatMap(n=>floorStages(n,meth,/ملحق/.test(n)?[5,10,5]:[8,15,8])),['بيت الدرج والستارة',10],['السور وتسليم الموقع',10]];
+  const L=[['الحفر والقواعد وقواعد السور والدفان',15,'s1'],['بلك كرسي الميدة',10,'s2'],['الميدة',15,'s3'],...floorStages('الدور الأرضي',meth,[10,20,10]),...extra.flatMap(n=>floorStages(n,meth,/ملحق/.test(n)?[5,10,5]:[8,15,8])),['بيت الدرج والستارة',10],['السور فوق الأرض والتسليم',10]];
   const T=L.reduce((t,x)=>t+x[1],0);return L.map(x=>[x[0],x[1]/T,x[2]])}
 let DEF_ST=buildStages('a','');
 function fillAmounts(c){let used=0;IE.rows.forEach((r,i)=>{if(!c){r.amount='';return}r.amount=i===IE.rows.length-1?c-used:Math.round(c*DEF_ST[i][1]);used+=r.amount;r.auto=1})}
@@ -664,7 +665,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
    togph(){rep.photos.has(sid)?rep.photos.delete(sid):rep.photos.add(sid);const y=scrollY;render();scrollTo(0,y)},
    async delatt(){const at=p.atts.find(x=>x.id===sid);confirmBox('حذف الملف؟','<p>سيُحذف نهائياً.</p>','احذف',async()=>{await sb.storage.from('files').remove([at.path]);await q(sb.from('attachments').delete().eq('id',at.id));p.atts=p.atts.filter(x=>x!==at);closeLB()})},
    mkpdf(){makePDF(el)},
-   addfloor(){const def=p.stages.find(s=>/بيت الدرج|السور/.test(s.name));openForm('إضافة دور أو ملحق إلى '+p.name,[{k:'name',l:'اسم الدور',req:1,w:1,d:'الدور الأول'},{k:'meth',l:'طريقة التنفيذ',t:'select',o:Object.entries(METHODS).map(([k,v])=>[k,v.l])},{k:'before',l:'يُضاف قبل مرحلة',t:'select',o:[...p.stages.map(s=>[s.id,s.name]),['','في آخر المشروع']]}],{name:'الدور الأول',meth:'a',before:def?def.id:''},
+   addfloor(){const def=p.stages.find(s=>/بيت الدرج|السور فوق|السور وتسليم/.test(s.name));openForm('إضافة دور أو ملحق إلى '+p.name,[{k:'name',l:'اسم الدور',req:1,w:1,d:'الدور الأول'},{k:'meth',l:'طريقة التنفيذ',t:'select',o:Object.entries(METHODS).map(([k,v])=>[k,v.l])},{k:'before',l:'يُضاف قبل مرحلة',t:'select',o:[...p.stages.map(s=>[s.id,s.name]),['','في آخر المشروع']]}],{name:'الدور الأول',meth:'a',before:def?def.id:''},
      async o=>{const at=o.before?p.stages.findIndex(s=>s.id===o.before):p.stages.length;const add=floorStages(o.name.trim(),o.meth,[1,1,1]).map(([nm,,tp])=>({id:uuid(),project_id:p.id,name:nm,status:'todo',progress:0,tpl:tp}));
        const all=[...p.stages.slice(0,at),...add,...p.stages.slice(at)];all.forEach((s,k)=>s.idx=k);
        await q(sb.from('stages').insert(add.map(s=>({id:s.id,project_id:s.project_id,idx:s.idx,name:s.name,status:s.status,progress:0,tpl:s.tpl}))));await q(sb.from('stage_fin').insert(add.map(s=>({stage_id:s.id,due:0,budget:0}))));
