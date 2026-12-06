@@ -210,18 +210,18 @@ const T3={title:'المرحلة الثالثة — الميدة',groups:[
   {k:'m3_master',n:'شغل المعلم',m:'cost',rep:1,f:[X('note','اسم المعلم / البيان')]}]],
  ['إنجاز الأعمال',[MS('m3_carp','انتهاء النجار من الأعمال','nh'),MS('m3_smith','انتهاء الحداد من الأعمال','nh'),MS('m3_plumb','انتهاء السباك من الأعمال'),MS('m3_elec','انتهاء الكهربائي من الأعمال'),ENG('m3_eng'),{k:'m3_rash',n:'تكلفة رش الماء',m:'cost',rep:1,f:[N('count','عدد الوايتات'),N('tons','سعة الوايت (طن)',['6','12','18','32'])]},CURE('m3_cure','رش الميدة (5 أيام صباحاً ومساءً)')]]]};
 /* ---------- أعمدة الدور الأرضي ---------- */
-const T4={title:'أعمدة الدور الأرضي',groups:[
+const T4={title:'الأعمدة',groups:[
  ['الخشب',[{k:'c4_woodtrip',n:'مشوار تنزيل الخشب',m:'cost',f:[NOTE]},WQ('c4_plywood','خشب البليود'),WQ('c4_tazan','خشب التزان'),WQ('c4_marabee','خشب المرابيع'),{k:'c4_qumut',n:'القمط',m:'inv',f:[N('count','العدد')]}]],
  ['المواد',[{k:'c4_iron',n:'الحديد',m:'cost',rep:1,f:IRONF,hint:ironHint},{k:'c4_biscuit',n:'البسكوت الخرساني',m:'qp',f:[N('q','العدد'),N('p','سعر الحبة')]},{k:'c4_nails',n:'المسامير',m:'qp',f:[N('q','عدد الكراتين'),N('p','سعر الكرتون')]},{k:'c4_wire',n:'سلك الربط',m:'qp',f:[N('q','عدد الربطات'),N('p','سعر الربطة')]},{k:'c4_concrete',n:'الخرسانة',m:'qp',rep:1,f:CONCF,hint:concHint}]],
  ['إنجاز الأعمال',[MS('c4_smith','انتهاء الحداد من الأعمال','ch'),MS('c4_carp','انتهاء النجار من الأعمال','ch'),ENG('c4_eng'),{k:'c4_rash',n:'تكلفة رش الماء',m:'cost',rep:1,f:[N('count','عدد الوايتات'),N('tons','سعة الوايت (طن)',['6','12','18','32'])]},CURE('c4_cure','رش الأعمدة (5 أيام صباحاً ومساءً)')]]]};
 /* ---------- بناء البلك للدور الأرضي ---------- */
-const T5={title:'بناء البلك للدور الأرضي',groups:[
+const T5={title:'بناء البلك',groups:[
  ['المواد',[{k:'b5_block',n:'البلك',m:'cost',rep:1,f:BLOCKF},{k:'b5_angle',n:'الزوايا',m:'qp',f:[N('q','الكمية'),N('p','السعر')]},{k:'b5_chair',n:'كرسي البلك',m:'qp',f:[N('q','الكمية'),N('p','السعر')]},{k:'b5_cement',n:'الإسمنت',m:'qp',f:[N('q','عدد الأكياس'),N('p','سعر الكيس')]},
   {k:'b5_batha',n:'البطحاء',m:'cost',rep:1,f:[X('type','النوع',['بطحاء ناعمة','بطحاء خشنة','بطحاء مغسولة','بطحاء مخلوطة']),SL('measure','القياس',['قلاب صغير','قلاب سقس','تريلا']),N('qty','عدد النقلات')]},{k:'b5_water',n:'رد الماء',m:'qp',rep:1,f:[N('q','الكمية (طن)'),N('p','سعر الطن')]}]],
  ['العمالة',[{k:'b5_labor',n:'شغل العمال',m:'cost',rep:1,f:[NOTE]},{k:'b5_master',n:'شغل معلم البناء',m:'cost',rep:1,f:[X('note','اسم المعلم / البيان')]}]],
  ['إنجاز العمل',[MS('b5_done','انتهاء البناء من الأعمال')]]]};
 /* ---------- سقف الدور الأرضي ---------- */
-const T6={title:'سقف الدور الأرضي',groups:[
+const T6={title:'السقف',groups:[
  ['الخشب',[{k:'r6_woodtrip',n:'مشوار تنزيل الخشب',m:'cost',f:[NOTE]},WQ('r6_plywood','خشب البليود'),WQ('r6_tazan','خشب التزان'),WQ('r6_marabee','خشب المرابيع'),{k:'r6_qumut',n:'القمط',m:'inv',f:[N('count','العدد')]},{k:'r6_jacks',n:'الجكات',m:'inv',f:[N('clean','سليمة'),N('worn','تالفة')]}]],
  ['المواد',[{k:'r6_iron',n:'الحديد',m:'cost',rep:1,f:IRONF,hint:ironHint},{k:'r6_biscuit',n:'البسكوت الخرساني',m:'qp',f:[N('q','العدد'),N('p','سعر الحبة')]},{k:'r6_nails',n:'المسامير',m:'qp',f:[N('q','عدد الكراتين'),N('p','سعر الكرتون')]},{k:'r6_wire',n:'سلك الربط',m:'qp',f:[N('q','عدد الربطات'),N('p','سعر الربطة')]},
   {k:'r6_foam',n:'البلك الرهدي أو الفلين',m:'qp',rep:1,f:[SL('type','النوع',['بلك رهدي','فلين']),N('q','الكمية'),N('p','السعر')]},{k:'r6_concrete',n:'الخرسانة',m:'qp',rep:1,f:CONCF,hint:concHint}]],
@@ -335,7 +335,7 @@ function project(p){if(!p){view='projects';return projects()}const c=calc(p),t=t
   ${mg?`<div class="kpis"><div class="kpi ${c.now?'hot':''}"><b>${m(c.now)}</b><span>مستحق الآن</span></div><div class="kpi"><b>${m(p.contract)}</b><span>قيمة العقد</span></div><div class="kpi"><b>${m(c.paid)}</b><span>المحصّل</span></div><div class="kpi"><b>${m(c.rem)}</b><span>المتبقي من العقد</span></div><div class="kpi"><b>${m(c.spent)}</b><span>التكاليف الفعلية</span></div><div class="kpi"><b>${m(c.profit)}</b><span>صافي النقد حالياً</span></div><div class="kpi"><b>${m(c.expProfit)}</b><span>الربح المتوقع</span></div></div>`:`<div class="kpis"><div class="kpi"><b>${c.prog}%</b><span>نسبة الإنجاز</span></div><div class="kpi"><b>${m(c.spent)}</b><span>التكاليف المسجلة</span></div><div class="kpi"><b>${photos.length}</b><span>صور المشروع</span></div></div>`}
   ${(()=>{const a=alerts(p.id);return a.length?`<section>${alertHTML(a)}</section>`:''})()}
   ${posHTML(p)}
-  <section><div class="head"><h2>مراحل العمل</h2>${mg?`<button class="btn p" data-act="addstage" data-id="${p.id}">+ مرحلة</button>`:''}</div>
+  <section><div class="head"><h2>مراحل العمل</h2>${mg?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="addfloor" data-id="${p.id}">+ دور / ملحق</button><button class="btn p" data-act="addstage" data-id="${p.id}">+ مرحلة</button></div>`:''}</div>
   ${p.stages.length?`<div class="steps">${p.stages.map((s,k)=>{const ps=mg?payState(p,k):'';const pr=s.status==='done'?100:+s.progress||0;return`<div class="st ${s.status}${c.g&&c.g.i===k&&c.g.kind!=='soon'?' gate':''}"><div class="n">المرحلة ${k+1}</div><h3>${esc(s.name)}</h3><div class="bar ${s.status==='done'?'ok':''}"><i style="width:${pr}%"></i></div><div style="font-size:13px" class="mut">${STAT[s.status]} · ${pr}%${(()=>{const c=stageCounts(p,s);return c.n?` · الأعمال ${c.done}/${c.n}`:''})()}</div><button class="back" style="display:block;min-height:32px;padding:4px 0" data-act="openstage" data-id="${p.id}" data-s="${s.id}">البنود والصور ←</button>${mg&&ps?`<span class="coin ${ps}">${ps==='paid'?'دفعتها مسددة':ps==='part'?'مسددة جزئياً':'دفعة غير مسددة'}: ${m(stageDue(p,s))}</span>`:''}</div>`}).join('')}</div>
   <div class="tw"><table><thead><tr><th>المرحلة</th><th>الفترة</th><th>الحالة</th>${mg?'<th class="r">دفعة قبلها</th><th class="r">التقديرية</th>':''}<th class="r">التكلفة الفعلية</th><th></th></tr></thead><tbody>${p.stages.map(s=>{const act=stageActual(p,s),late=s.status!=='done'&&s.end&&s.end<t;return`<tr><td><b>${esc(s.name)}</b></td><td class="num" style="${late?'color:var(--bad)':''}">${fmtD(s.start,{day:'numeric',month:'short'})} ← ${fmtD(s.end,{day:'numeric',month:'short'})}</td><td><span class="tag ${s.status}">${STAT[s.status]}${s.status==='doing'?' '+esc(s.progress)+'%':''}</span></td>${mg?`<td class="r">${m(stageDue(p,s))}</td><td class="r">${m(s.budget)}</td>`:''}<td class="r" style="${mg&&s.budget&&act>s.budget?'color:var(--bad);font-weight:600':''}">${m(act)}</td><td style="white-space:nowrap">${s.status==='todo'?`<button class="btn s" data-act="startst" data-id="${p.id}" data-s="${s.id}">ابدأ</button>`:s.status==='doing'?`<button class="btn s" data-act="donest" data-id="${p.id}" data-s="${s.id}">إنهاء</button>`:''} <button class="btn s" data-act="editstage" data-id="${p.id}" data-s="${s.id}">تعديل</button> <button class="btn s p" data-act="openstage" data-id="${p.id}" data-s="${s.id}">البنود</button>${mg?` <button class="btn s" title="تقديم المرحلة" aria-label="تقديم المرحلة" data-act="stmove" data-d="-1" data-id="${p.id}" data-s="${s.id}" ${p.stages[0]===s?'disabled':''}>↑</button><button class="btn s" title="تأخير المرحلة" aria-label="تأخير المرحلة" data-act="stmove" data-d="1" data-id="${p.id}" data-s="${s.id}" ${p.stages[p.stages.length-1]===s?'disabled':''}>↓</button>`:''}</td></tr>`}).join('')}</tbody></table></div>
   `:`<div class="empty">${mg?'قسّم المشروع إلى مراحل، وحدد لكل مرحلة دفعة العميل المطلوبة قبل بدئها.':'لم تُضف مراحل بعد.'}</div>`}</section>
@@ -564,7 +564,7 @@ function openForm(title,fields,init,onSave,onDel,extra,submitLabel){MF={fields,o
 function closeM(){document.getElementById('modal').classList.remove('on')}
 const stOpts=p=>[['','— بدون —'],...p.stages.map(s=>[s.id,s.name])];
 function fProj(p,init,onCreated){const n=!p;
-  if(n)DEF_ST=METHODS.a.st;
+  if(n)DEF_ST=buildStages('a','');
   if(n)IE={contract:0,opts:[['','— بدون —'],...DEF_ST.map((s,k)=>['s'+k,s[0]])],rows:DEF_ST.map((s,k)=>({name:'الدفعة '+(k+1),amount:'',stage:'s'+k,date:''}))};
   openForm(n?'عميل ومشروع جديد':'تعديل بيانات العميل',[{k:'code',l:'رقم المشروع'},{k:'name',l:'اسم العميل / المشروع',req:1},{k:'phone',l:'جوال العميل',t:'tel'},{k:'location',l:'الموقع'},{k:'type',l:'نوع المشروع'},{k:'contract',l:'قيمة العقد الإجمالية',t:'number',req:1},{k:'start',l:'تاريخ البداية',t:'date'},{k:'notes',l:'ملاحظات',t:'area',w:1}],p||init||{start:today()},
   async o=>{const row={code:o.code||null,name:o.name,phone:o.phone||null,location:o.location||null,type:o.type||null,start:o.start||null,notes:o.notes||null};
@@ -575,12 +575,18 @@ function fProj(p,init,onCreated){const n=!p;
       await saveInst(np,IE.rows.map(r=>({...r,stage:map[r.stage]||null})));view='project';pid=id;if(onCreated)await onCreated(id)}
     else{await q(sb.from('projects').update(row).eq('id',p.id));await q(sb.from('project_fin').upsert({project_id:p.id,contract:o.contract}));Object.assign(p,row,{contract:o.contract})}},
   n?null:async()=>{await q(sb.from('projects').delete().eq('id',p.id));D.projects=D.projects.filter(x=>x!==p);view='projects'},
-  n?`<label style="display:grid;gap:4px;font-size:14px;font-weight:600;margin-bottom:10px">طريقة التنفيذ التي يريدها العميل<select class="inp" id="meth">${Object.entries(METHODS).map(([k,v])=>`<option value="${k}">${v.l}</option>`).join('')}</select></label><label class="note" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="tpl" checked style="width:20px;height:20px"> أنشئ المراحل الافتراضية: <span id="tplnames">${DEF_ST.map(s=>s[0]).join('، ')}</span></label>`+ieHTML():'');
-  if(n){document.getElementById('mbox').style.width='min(900px,100%)';if(init&&init.contract){IE.rows.forEach((r,i)=>{r.amount=Math.round(init.contract*DEF_ST[i][1]);r.auto=1});document.getElementById('ibody').innerHTML=ieRowsHTML()}ieSum()}}
-const ST_BASE=[['الحفر والقواعد والدفان',.15,'s1'],['بلك كرسي الميدة',.1,'s2'],['الميدة',.15,'s3'],['أعمدة الدور الأرضي',.1,'s4']],ST_COL=['سقف الدور الأرضي',.2,'s6'],ST_BLK=['بناء البلك للدور الأرضي',.1,'s5'],ST_END=[['بيت الدرج والستارة',.1],['السور وتسليم الموقع',.1]];
-const METHODS={a:{l:'الأعمدة ← السقف ← البلك',st:[...ST_BASE,ST_COL,ST_BLK,...ST_END]},b:{l:'الأعمدة ← البلك ← السقف',st:[...ST_BASE,ST_BLK,ST_COL,...ST_END]}};
-let DEF_ST=METHODS.a.st;
-function setMethod(k){DEF_ST=METHODS[k].st;if(!IE)return;IE.opts=[['','— بدون —'],...DEF_ST.map((s,i)=>['s'+i,s[0]])];const c=ieContract();IE.rows=DEF_ST.map((s,i)=>({name:'الدفعة '+(i+1),amount:c?Math.round(c*s[1]):'',stage:'s'+i,date:'',auto:1}));const b=document.getElementById('ibody');if(b)b.innerHTML=ieRowsHTML();const ic=document.getElementById('icount');if(ic)ic.value=IE.rows.length;const tn=document.getElementById('tplnames');if(tn)tn.textContent=DEF_ST.map(s=>s[0]).join('، ');ieSum()}
+  n?`<div class="f" style="margin:0 0 10px"><label>عدد الأدوار<select class="inp" id="floors">${FLOORS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')}</select></label><label>طريقة التنفيذ التي يريدها العميل<select class="inp" id="meth">${Object.entries(METHODS).map(([k,v])=>`<option value="${k}">${v.l}</option>`).join('')}</select></label></div><label class="note" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="tpl" checked style="width:20px;height:20px"> أنشئ المراحل الافتراضية: <span id="tplnames">${DEF_ST.map(s=>s[0]).join('، ')}</span></label>`+ieHTML():'');
+  if(n){document.getElementById('mbox').style.width='min(900px,100%)';if(init&&init.contract){fillAmounts(init.contract);document.getElementById('ibody').innerHTML=ieRowsHTML()}ieSum()}}
+const METHODS={a:{l:'الأعمدة ← السقف ← البلك'},b:{l:'الأعمدة ← البلك ← السقف'}};
+const FLOORS=[['','دور أرضي فقط',[]],['1','أرضي + دور أول',['الدور الأول']],['1a','أرضي + دور أول + ملحق علوي',['الدور الأول','الملحق العلوي']],['a','أرضي + ملحق علوي',['الملحق العلوي']],['12','أرضي + دور أول + دور ثاني',['الدور الأول','الدور الثاني']],['12a','أرضي + دور أول + دور ثاني + ملحق',['الدور الأول','الدور الثاني','الملحق العلوي']]];
+function floorStages(name,meth,w){const col=['أعمدة '+name,w[0],'s4'],roof=['سقف '+name,w[1],'s6'],blk=['بناء بلك '+name,w[2],'s5'];return meth==='b'?[col,blk,roof]:[col,roof,blk]}
+function buildStages(meth,fk){const extra=(FLOORS.find(f=>f[0]===fk)||FLOORS[0])[2];
+  const L=[['الحفر والقواعد والدفان',15,'s1'],['بلك كرسي الميدة',10,'s2'],['الميدة',15,'s3'],...floorStages('الدور الأرضي',meth,[10,20,10]),...extra.flatMap(n=>floorStages(n,meth,/ملحق/.test(n)?[5,10,5]:[8,15,8])),['بيت الدرج والستارة',10],['السور وتسليم الموقع',10]];
+  const T=L.reduce((t,x)=>t+x[1],0);return L.map(x=>[x[0],x[1]/T,x[2]])}
+let DEF_ST=buildStages('a','');
+function fillAmounts(c){let used=0;IE.rows.forEach((r,i)=>{if(!c){r.amount='';return}r.amount=i===IE.rows.length-1?c-used:Math.round(c*DEF_ST[i][1]);used+=r.amount;r.auto=1})}
+function setPlan(){const me1=document.getElementById('meth'),fl=document.getElementById('floors');DEF_ST=buildStages(me1?me1.value:'a',fl?fl.value:'');if(!IE)return;IE.opts=[['','— بدون —'],...DEF_ST.map((s,i)=>['s'+i,s[0]])];
+  IE.rows=DEF_ST.map((s,i)=>({name:'الدفعة '+(i+1),amount:'',stage:'s'+i,date:''}));fillAmounts(ieContract());const b=document.getElementById('ibody');if(b)b.innerHTML=ieRowsHTML();const ic=document.getElementById('icount');if(ic)ic.value=IE.rows.length;const tn=document.getElementById('tplnames');if(tn)tn.textContent=DEF_ST.map(s=>s[0]).join('، ');ieSum()}
 function fStage(p,s){const n=!s,mg=M();const fl=[{k:'name',l:'اسم المرحلة',req:1,w:1},{k:'start',l:'بداية مقررة',t:'date'},{k:'end',l:'نهاية مقررة',t:'date'},{k:'status',l:'الحالة',t:'select',o:Object.entries(STAT)},{k:'progress',l:'نسبة الإنجاز %',t:'number'}];
   if(mg)fl.splice(3,0,{k:'budget',l:'التكلفة التقديرية للمرحلة',t:'number'});
   openForm(n?'مرحلة جديدة':'تعديل المرحلة',fl,s||{status:'todo',progress:0},async o=>{const pr=o.status==='done'?100:Math.max(0,Math.min(100,Math.round(o.progress)));
@@ -658,6 +664,12 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
    togph(){rep.photos.has(sid)?rep.photos.delete(sid):rep.photos.add(sid);const y=scrollY;render();scrollTo(0,y)},
    async delatt(){const at=p.atts.find(x=>x.id===sid);confirmBox('حذف الملف؟','<p>سيُحذف نهائياً.</p>','احذف',async()=>{await sb.storage.from('files').remove([at.path]);await q(sb.from('attachments').delete().eq('id',at.id));p.atts=p.atts.filter(x=>x!==at);closeLB()})},
    mkpdf(){makePDF(el)},
+   addfloor(){const def=p.stages.find(s=>/بيت الدرج|السور/.test(s.name));openForm('إضافة دور أو ملحق إلى '+p.name,[{k:'name',l:'اسم الدور',req:1,w:1,d:'الدور الأول'},{k:'meth',l:'طريقة التنفيذ',t:'select',o:Object.entries(METHODS).map(([k,v])=>[k,v.l])},{k:'before',l:'يُضاف قبل مرحلة',t:'select',o:[...p.stages.map(s=>[s.id,s.name]),['','في آخر المشروع']]}],{name:'الدور الأول',meth:'a',before:def?def.id:''},
+     async o=>{const at=o.before?p.stages.findIndex(s=>s.id===o.before):p.stages.length;const add=floorStages(o.name.trim(),o.meth,[1,1,1]).map(([nm,,tp])=>({id:uuid(),project_id:p.id,name:nm,status:'todo',progress:0,tpl:tp}));
+       const all=[...p.stages.slice(0,at),...add,...p.stages.slice(at)];all.forEach((s,k)=>s.idx=k);
+       await q(sb.from('stages').insert(add.map(s=>({id:s.id,project_id:s.project_id,idx:s.idx,name:s.name,status:s.status,progress:0,tpl:s.tpl}))));await q(sb.from('stage_fin').insert(add.map(s=>({stage_id:s.id,due:0,budget:0}))));
+       for(const s of all.slice(at+add.length))await q(sb.from('stages').update({idx:s.idx}).eq('id',s.id));
+       p.stages=all.map(s=>add.includes(s)?{...s,start:null,end:null,budget:0,items:{},prog:{},custom:[]}:s);toast('أُضيفت 3 مراحل لـ'+o.name+'. حدّث جدول الدفعات إن تغيّرت قيمة العقد.')})},
    async stmove(){const i=p.stages.findIndex(s=>s.id===sid),j=i+(+el.dataset.d);if(j<0||j>=p.stages.length)return;const a=p.stages[i],b=p.stages[j];
      p.stages[i]=b;p.stages[j]=a;p.stages.forEach((s,k)=>s.idx=k);await q(sb.from('stages').update({idx:a.idx}).eq('id',a.id));await q(sb.from('stages').update({idx:b.idx}).eq('id',b.id));render()},mats(){view='mats';pid=el.dataset.id;render();scrollTo(0,0)},
    addcustom(){const p=P(pid),s=curStage();openForm('عمل إضافي في «'+s.name+'»',[{k:'name',l:'اسم العمل',req:1,w:1},{k:'mode',l:'نوعه',t:'select',o:[['cost','له تكلفة'],['inv','حصر بالعدد فقط (بدون سعر)']],w:1}],{mode:'cost'},
@@ -682,7 +694,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
   if(go[a])go[a]()});
 function closeLB(){document.getElementById('lb').classList.remove('on')}
 document.addEventListener('change',e=>{const t=e.target;
-  if(t.id==='meth'){setMethod(t.value);return}
+  if(t.id==='meth'||t.id==='floors'){setPlan();return}
   if(QE&&view==='quote'&&t.dataset&&t.dataset.qf==='vat'){QE.vat=t.checked;qDirty=true;qRefresh();return}
   if(t.dataset&&t.dataset.qstatus){const x=D.quotes.find(y=>y.id===t.dataset.qstatus);const old=x.status;x.status=t.value;q(sb.from('quotes').update({status:t.value}).eq('id',x.id)).then(()=>render()).catch(()=>{x.status=old;render()});return}
   if(t.dataset&&t.dataset.ipnote){const s=curStage();if(s)setProg(P(pid),s,t.dataset.ipnote,{note:t.value.trim()||null}).then(()=>toast('تم حفظ الملاحظة')).catch(()=>{});return}
@@ -694,7 +706,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(QE&&view==='quote'&&t.dataset){if(t.dataset.qf&&t.type!=='checkbox'){QE[t.dataset.qf]=t.value;qDirty=true;qRefresh();return}if(t.dataset.qi!=null&&t.dataset.qk){QE.items[+t.dataset.qi][t.dataset.qk]=t.value;qDirty=true;qRefresh();return}}
   if(IE&&t.id==='icount'){ieResize(+t.value);return}
   if(IE&&t.dataset&&t.dataset.ii){const r=IE.rows[+t.dataset.r];if(r){r[t.dataset.ii]=t.value;if(t.dataset.ii==='amount'){delete r.auto;ieSum()}}return}
-  if(IE&&t.name==='contract'&&t.closest('#mf')){const c=+t.value||0;if(IE.rows.length===DEF_ST.length&&IE.rows.every(r=>r.auto||r.amount==='')){IE.rows.forEach((r,i)=>{r.amount=c?Math.round(c*DEF_ST[i][1]):'';r.auto=1});const b=document.getElementById('ibody');if(b)b.innerHTML=ieRowsHTML()}ieSum();return}
+  if(IE&&t.name==='contract'&&t.closest('#mf')){const c=+t.value||0;if(IE.rows.length===DEF_ST.length&&IE.rows.every(r=>r.auto||r.amount==='')){fillAmounts(c);const b=document.getElementById('ibody');if(b)b.innerHTML=ieRowsHTML()}ieSum();return}
   if(!t.dataset||!t.dataset.it)return;const p=P(pid),s=curStage(),it=ITEMS[t.dataset.it];if(!s||!it)return;
   const ri=+t.dataset.r,arr=s.items[it.k]=s.items[it.k]||[];while(arr.length<=ri)arr.push({id:uuid(),sort:arr.length});
   const f=fieldsOf(it).find(x=>x.k===t.dataset.fk);if(!f)return;arr[ri][f.k]=f.t==='c'?(t.checked?1:''):f.t==='n'?(t.value===''?'':+t.value):t.value;refreshStage();saveRow(p,s,it.k,arr[ri]);
